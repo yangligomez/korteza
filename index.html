@@ -1,0 +1,2814 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KORTEZA | Donde cada logro brilla — Medalleros, Tablas de Picar & Sillas y Mesas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-ivory: #FCFAF6;
+      --bg-cream: #F4ECE1;
+      --bg-sand: #EAE0D0;
+      --wood-light: #D4B08C;
+      --wood-honey: #B68456;
+      --wood-caramel: #9E6B3E;
+      --wood-mocha: #523A24;
+      --wood-latte: #7C6047;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--wood-mocha);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .card-shadow {
+      box-shadow: 0 14px 34px -10px rgba(158, 107, 62, 0.12);
+    }
+    .card-shadow:hover {
+      box-shadow: 0 20px 42px -10px rgba(158, 107, 62, 0.22);
+    }
+  
+    #menu-drawer {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #menu-backdrop {
+      transition: opacity 0.35s ease;
+    }
+    .step-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background-color: #9E6B3E;
+      color: white;
+      font-weight: 800;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+  
+    /* PROTECCION ANTI-COPIA Y ANTI-DESCARGA KORTEZA */
+    body {
+      -webkit-touch-callout: none; /* Desactiva el menu contextual al mantener presionado en iPhone/Android */
+      -webkit-user-select: none;   /* Safari */
+      -moz-user-select: none;      /* Firefox */
+      -ms-user-select: none;       /* IE/Edge */
+      user-select: none;           /* General */
+    }
+
+    /* Permitir escribir y seleccionar en inputs del carrito, notas y buzon */
+    input, textarea, select {
+      -webkit-user-select: text !important;
+      -moz-user-select: text !important;
+      -ms-user-select: text !important;
+      user-select: text !important;
+    }
+
+    /* Evitar arrastre de imagenes */
+    img {
+      -webkit-user-drag: none;
+      -khtml-user-drag: none;
+      -moz-user-drag: none;
+      -o-user-drag: none;
+      user-drag: none;
+      pointer-events: auto;
+    }
+
+  
+    /* CONTROL RESPONSIVO DE LA CABECERA (MOVILES Y ESCRITORIO) */
+    @media (max-width: 767px) {
+      #header-category-nav {
+        display: none !important;
+      }
+      #header-brand-btn {
+        display: none !important;
+      }
+      #main-header-row {
+        height: auto;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+      }
+    }
+    @media (min-width: 768px) {
+      #mobile-category-nav {
+        display: none !important;
+      }
+      #header-brand-btn.is-active-subpage {
+        display: flex !important;
+      }
+      #header-category-nav.is-active-subpage {
+        display: flex !important;
+      }
+    }
+
+  
+
+    .korteza-hero {
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+      padding: clamp(1.25rem, 4vw, 3rem);
+      border: 1px solid #DFCBB2;
+      border-radius: 1.75rem;
+      background: #fffdf9;
+    }
+    @media (min-width: 768px) {
+      .korteza-hero { grid-template-columns: 1fr 1fr; }
+    }
+    .korteza-hero-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 1rem;
+      background: #faf8f4;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .korteza-hero { animation: hero-enter .32s ease-out; }
+      @keyframes hero-enter { from { transform: translateY(6px); } to { transform: translateY(0); } }
+    }
+  </style>
+  <!-- METADATOS OPEN GRAPH PARA VISTA PREVIA CON FOTO EN WHATSAPP / REDES -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KORTEZA" />
+  <meta property="og:title" content="KORTEZA | Donde cada logro brilla" />
+  <meta property="og:description" content="Medalleros artesanales en madera maciza, tablas de picar y mobiliario exclusivo de autor. Hecho a mano en Colombia." />
+  <meta property="og:image" content="https://korteza.netlify.app/medallero_repisa_doble_frontal.jpg" />
+  <meta property="og:url" content="https://korteza.netlify.app/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+</head>
+<body class="antialiased selection:bg-[#B68456] selection:text-white flex flex-col min-h-screen">
+
+  <!-- TELÓN DE FONDO DEL MENÚ -->
+  <div id="menu-backdrop" onclick="toggleMenuDrawer()" class="fixed inset-0 z-40 bg-black/45 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity"></div>
+
+  <!-- PANEL LATERAL (DRAWER DESDE LA IZQUIERDA) -->
+  <aside id="menu-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-full max-w-sm bg-[#FCFAF6] border-r-2 border-[#C89D70] shadow-2xl flex flex-col transform -translate-x-full">
+    
+    <!-- CABECERA DEL PANEL -->
+    <div class="p-5 border-b border-[#EAE0D0] bg-white flex items-center justify-between">
+      <div>
+        <h2 class="font-display font-extrabold text-2xl text-[#523A24]">KORTEZA</h2>
+        <p class="text-xs font-semibold text-[#9E6B3E] tracking-wider uppercase">Donde cada logro brilla</p>
+      </div>
+      <button onclick="toggleMenuDrawer()" class="w-9 h-9 rounded-xl bg-[#F4ECE1] hover:bg-[#EAE0D0] text-[#523A24] flex items-center justify-center font-bold text-lg transition-colors">
+        ✕
+      </button>
+    </div>
+
+    <!-- CUERPO NAVEGABLE CON SCROLL -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-6">
+
+      <!-- TARJETA DESTACADA: AYUDA Y GUÍA AL CLIENTE -->
+      <div class="p-4 rounded-2xl bg-gradient-to-br from-[#FFF9F2] to-[#F4ECE1] border-2 border-[#C89D70] shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">💡</span>
+            <span class="font-display font-extrabold text-sm text-[#523A24]">¿Necesitas Orientación?</span>
+          </div>
+          <span class="text-[10px] font-extrabold bg-[#9E6B3E] text-white px-2 py-0.5 rounded-full uppercase">Guía</span>
+        </div>
+        <p class="text-xs text-[#6B4F35] leading-relaxed">
+          Aprende cómo hacer un pedido, por qué tenemos 3 categorías y cómo contactar a la marca.
+        </p>
+        <button onclick="openMenuModal('help')" class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-[#FAF6F0] text-[#523A24] font-extrabold text-xs border border-[#C89D70] shadow-xs flex items-center justify-center gap-2 transition-all">
+          <span>📖 Abrir Guía Rápida al Cliente</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <!-- COLECCIONES DIRECTAS -->
+      <div>
+        <span class="text-[11px] font-extrabold text-[#9E6B3E] uppercase tracking-widest block mb-2">Colecciones en Madera</span>
+        <div class="space-y-1.5">
+          <button onclick="switchScreenFromMenu('medalleros')" class="w-full flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#F4ECE1] border border-[#EAE0D0] transition-colors text-left group">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">🏅</span>
+              <div>
+                <span class="font-bold text-sm text-[#523A24] block">Medalleros Artesanales</span>
+                <span class="text-xs text-[#7C6047]">Colección de Montañas, Repisas, Personalizados y Pintados)</span>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-[#9E6B3E] group-hover:translate-x-1 transition-transform">→</span>
+          </button>
+
+          <button onclick="switchScreenFromMenu('tablas')" class="w-full flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#F4ECE1] border border-[#EAE0D0] transition-colors text-left group">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">🪵</span>
+              <div>
+                <span class="font-bold text-sm text-[#523A24] block">Tablas de Picar</span>
+                <span class="text-xs text-[#7C6047]">Líneas "Corteza Maestra" y "Raíz"</span>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-[#9E6B3E] group-hover:translate-x-1 transition-transform">→</span>
+          </button>
+
+          <button onclick="switchScreenFromMenu('mobiliario')" class="w-full flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#F4ECE1] border border-[#EAE0D0] transition-colors text-left group">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">🪑</span>
+              <div>
+                <span class="font-bold text-sm text-[#523A24] block">Sillas y Mesas de Autor</span>
+                <span class="text-xs text-[#7C6047]">Línea Esculpida "Origen"</span>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-[#9E6B3E] group-hover:translate-x-1 transition-transform">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- CONÓCENOS & DETALLES -->
+      <div>
+        <span class="text-[11px] font-extrabold text-[#9E6B3E] uppercase tracking-widest block mb-2">Conoce la Marca</span>
+        <div class="space-y-1.5">
+          <button onclick="switchScreenFromMenu('nosotros')" class="w-full flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#F4ECE1] border border-[#EAE0D0] transition-colors text-left">
+            <div class="flex items-center gap-3">
+              <span class="text-lg">✨</span>
+              <span class="font-bold text-sm text-[#523A24]">¿Quiénes Somos?</span>
+            </div>
+            <span class="text-xs text-[#9E6B3E] font-semibold">Historia</span>
+          </button>
+
+          <button onclick="openMenuModal('custom')" class="w-full flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#F4ECE1] border border-[#EAE0D0] transition-colors text-left">
+            <div class="flex items-center gap-3">
+              <span class="text-lg">📐</span>
+              <span class="font-bold text-sm text-[#523A24]">Grabados & Medidas</span>
+            </div>
+            <span class="text-xs text-[#9E6B3E] font-semibold">Técnica</span>
+          </button>
+
+          <button onclick="openMenuModal('shipping')" class="w-full flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#F4ECE1] border border-[#EAE0D0] transition-colors text-left">
+            <div class="flex items-center gap-3">
+              <span class="text-lg">📦</span>
+              <span class="font-bold text-sm text-[#523A24]">Envíos a Colombia y Pagos</span>
+            </div>
+            <span class="text-xs text-[#9E6B3E] font-semibold">Nacional</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ATENCIÓN DIRECTA -->
+      <div class="p-4 rounded-2xl bg-[#F4ECE1] border border-[#C89D70] space-y-3">
+        <span class="text-xs font-extrabold text-[#523A24] uppercase tracking-wider block">¿Tienes una idea o pregunta?</span>
+        <p class="text-xs text-[#6B4F35] leading-relaxed">
+          Atención personalizada a través de nuestros canales oficiales.
+        </p>
+        <a href="https://wa.me/573010912880" target="_blank" class="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs shadow-xs transition-colors">
+          <span>💬 Escribir al WhatsApp (301 091 2880)</span>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- PIE DEL PANEL LATERAL -->
+    <div class="p-4 border-t border-[#EAE0D0] bg-white flex items-center justify-between text-xs text-[#7C6047]">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="font-bold text-[#523A24]">KORTEZA Oficial</span>
+      </div>
+      <a href="https://instagram.com/korteza_pro" target="_blank" class="font-bold text-[#9E6B3E] hover:underline">
+        @korteza_pro
+      </a>
+    </div>
+
+  </aside>
+
+  
+  <!-- MODAL VISOR DE IMAGEN EN GRANDE (LIGHTBOX / DOBLE CLIC) -->
+  <div id="image-lightbox-modal" onclick="closeImageLightbox(event)" class="fixed inset-0 z-[80] bg-black/85 backdrop-blur-md hidden flex-col items-center justify-center p-3 sm:p-6 select-none transition-opacity">
+    
+    <!-- Barra superior del visor -->
+    <div class="w-full max-w-4xl flex items-center justify-between mb-3 px-2" onclick="event.stopPropagation()">
+      <div class="min-w-0 pr-4">
+        <h3 id="lightbox-title" class="font-display font-extrabold text-sm sm:text-lg text-white truncate"></h3>
+        <p id="lightbox-subtitle" class="text-xs text-[#DFCBB2] font-semibold truncate"></p>
+      </div>
+      <button onclick="closeImageLightbox()" aria-label="Cerrar vista ampliada" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white font-bold text-lg flex items-center justify-center transition-colors shrink-0">
+        ✕
+      </button>
+    </div>
+
+    <!-- Contenedor central de la imagen ampliada -->
+    <div class="relative flex items-center justify-center max-w-4xl w-full max-h-[80vh]" onclick="event.stopPropagation()">
+      
+      <!-- Flecha Anterior en Lightbox -->
+      <button id="lightbox-prev-btn" onclick="changeLightboxImage(-1, event)" class="hidden absolute left-2 sm:left-4 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 hover:bg-white text-[#523A24] shadow-xl flex items-center justify-center font-bold text-lg transition-transform hover:scale-110 active:scale-95">
+        ❮
+      </button>
+
+      <img id="lightbox-img" ondblclick="closeImageLightbox()" src="" alt="Vista ampliada KORTEZA" class="max-h-[78vh] max-w-full w-auto h-auto object-contain rounded-2xl shadow-2xl border-2 border-[#C89D70]/50 transition-all duration-200 cursor-zoom-out" />
+
+      <!-- Flecha Siguiente en Lightbox -->
+      <button id="lightbox-next-btn" onclick="changeLightboxImage(1, event)" class="hidden absolute right-2 sm:right-4 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 hover:bg-white text-[#523A24] shadow-xl flex items-center justify-center font-bold text-lg transition-transform hover:scale-110 active:scale-95">
+        ❯
+      </button>
+
+      <!-- Contador de fotos en Lightbox -->
+      <div id="lightbox-counter" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 bg-black/70 text-white text-xs font-extrabold px-3.5 py-1 rounded-full border border-white/20 shadow-md">
+        1 / 2
+      </div>
+    </div>
+
+    <p class="mt-3 text-[11px] text-white/70 font-semibold tracking-wider uppercase">
+      Doble clic o toca fuera de la imagen para cerrar
+    </p>
+  </div>
+
+  <!-- MODAL DE INFORMACIÓN Y AYUDA -->
+  <div id="menu-info-modal" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs hidden">
+    <div class="bg-white rounded-3xl border-2 border-[#C89D70] max-w-lg w-full max-h-[90vh] flex flex-col p-6 shadow-2xl relative">
+      <button onclick="closeMenuModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#F4ECE1] text-[#523A24] font-bold flex items-center justify-center hover:bg-[#EAE0D0] transition-colors">
+        ✕
+      </button>
+
+      <div id="menu-modal-content" class="overflow-y-auto pr-1 space-y-4 flex-1">
+        <!-- Inyección dinámica -->
+      </div>
+
+      <div class="pt-4 border-t border-[#EAE0D0] mt-2">
+        <button onclick="closeMenuModal()" class="w-full py-2.5 rounded-xl bg-[#9E6B3E] hover:bg-[#875830] text-white font-extrabold text-xs transition-colors">
+          Entendido / Volver a la Tienda
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+
+      <!-- CABECERA PRINCIPAL UNIFICADA (RESPONSIVA Y SIN AMONTONAMIENTO) -->
+  <header id="main-header" class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#EAE0D0] shadow-xs">
+    <div id="main-header-row" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+      
+      <!-- IZQUIERDA: BOTÓN MENÚ + LOGO E INICIO -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button onclick="toggleMenuDrawer()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#FCFAF6] hover:bg-[#F4ECE1] text-[#523A24] border-2 border-[#C89D70] shadow-xs transition-all transform active:scale-95 focus:outline-none">
+          <div class="flex flex-col gap-1 w-4">
+            <span class="h-0.5 w-full bg-[#523A24] rounded-full"></span>
+            <span class="h-0.5 w-3/4 bg-[#9E6B3E] rounded-full"></span>
+            <span class="h-0.5 w-full bg-[#523A24] rounded-full"></span>
+          </div>
+          <span class="text-xs font-extrabold tracking-wider uppercase text-[#523A24]">Menú</span>
+        </button>
+
+        <button onclick="switchScreen(\'inicio\')" id="header-brand-btn" class="flex items-center gap-2 group focus:outline-none">
+          <img id="nav-logo" alt="Logo KORTEZA" class="h-8 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105" />
+          <span class="hidden sm:inline-block text-xs font-bold text-[#9E6B3E] border-l border-[#DFCBB2] pl-2">Inicio</span>
+        </button>
+      </div>
+
+      <!-- CENTRO: PESTAÑAS DE CATEGORÍAS (EXCLUSIVAS DE ESCRITORIO / TABLET) -->
+      <nav id="header-category-nav" class="hidden md:flex items-center justify-center gap-1.5 bg-[#F4ECE1] p-1 rounded-xl border border-[#DFCBB2]">
+        <button onclick="switchScreen('medalleros')" id="nav-btn-medalleros" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-[#523A24] hover:bg-white/70 transition-all">
+          Medalleros
+        </button>
+        <button onclick="switchScreen('tablas')" id="nav-btn-tablas" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-[#523A24] hover:bg-white/70 transition-all">
+          Tablas de Picar
+        </button>
+        <button onclick="switchScreen('mobiliario')" id="nav-btn-mobiliario" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-[#523A24] hover:bg-white/70 transition-all">
+          Sillas y Mesas
+        </button>
+      </nav>
+
+      <!-- DERECHA: BOTÓN DEL CARRITO -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="toggleCart()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white hover:bg-[#F4ECE1] text-[#523A24] text-xs sm:text-sm font-bold shadow-xs border-2 border-[#C89D70] transition-all transform active:scale-95 focus:outline-none">
+          <svg class="w-4 h-4 text-[#9E6B3E]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span class="hidden sm:inline">Carrito</span>
+          <span id="cart-badge" class="w-5 h-5 rounded-full bg-[#9E6B3E] text-white text-xs flex items-center justify-center font-bold">0</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- SUB-BARRA MÓVIL (ÚNICO LUGAR DONDE SE MUESTRAN LAS CATEGORÍAS EN CELULAR DENTRO DE LOS CATÁLOGOS) -->
+    <div id="mobile-category-nav" class="hidden px-4 pb-2.5 md:hidden">
+      <nav class="flex items-center justify-center gap-1 bg-[#F4ECE1] p-1 rounded-xl border border-[#DFCBB2] w-full">
+        <button onclick="switchScreen('medalleros')" id="nav-btn-medalleros-mob" class="nav-tab flex-1 px-2 py-1.5 rounded-lg text-xs font-bold text-[#523A24] text-center">
+          Medalleros
+        </button>
+        <button onclick="switchScreen('tablas')" id="nav-btn-tablas-mob" class="nav-tab flex-1 px-2 py-1.5 rounded-lg text-xs font-bold text-[#523A24] text-center">
+          Tablas
+        </button>
+        <button onclick="switchScreen('mobiliario')" id="nav-btn-mobiliario-mob" class="nav-tab flex-1 px-2 py-1.5 rounded-lg text-xs font-bold text-[#523A24] text-center">
+          Sillas y Mesas
+        </button>
+      </nav>
+    </div>
+  </header>
+
+
+
+  <!-- CONTENEDOR PRINCIPAL DE PANTALLAS -->
+  <main class="flex-1">
+
+    <!-- ==========================================
+         PANTALLA 0: INICIO
+         ========================================== -->
+    <div id="screen-inicio" class="screen-view">
+      
+      <section class="py-8 sm:py-12 border-b border-[#EAE0D0] bg-[#F4ECE1]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="korteza-hero mb-9">
+            <div>
+              <img id="hero-logo-badge" alt="KORTEZA" class="h-14 w-auto object-contain" />
+              <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-[#523A24] leading-tight mt-4">
+                Medalleros artesanales en madera
+              </h1>
+              <p class="text-base text-[#6B4F35] leading-relaxed mt-3">
+                Tallamos y personalizamos a mano cada pieza para que tus logros tengan su lugar.
+              </p>
+              <button type="button" onclick="switchScreen('medalleros')" class="mt-5 px-5 py-3 rounded-xl bg-[#9E6B3E] hover:bg-[#875830] text-white font-bold">
+                Ver medalleros
+              </button>
+              <div class="flex flex-wrap gap-x-5 gap-y-2 mt-4 text-sm text-[#523A24]">
+                <button type="button" onclick="switchScreen('tablas')" class="underline">Tablas de picar</button>
+                <button type="button" onclick="switchScreen('mobiliario')" class="underline">Sillas y mesas</button>
+              </div>
+            </div>
+            <img class="korteza-hero-image" src="medallero_montanas_vivo_enhanced.jpg" width="1200" height="896" fetchpriority="high" alt="Medallero artesanal de madera con paisaje de montañas pintado a mano" />
+          </div>
+
+          <!-- Vista Previa Rápida de los 5 Medalleros Reales en Inicio -->
+          <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-6 bg-white/95 backdrop-blur-xs px-5 py-3.5 rounded-2xl border border-[#DFCBB2]">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#9E6B3E]">Colección Destacada</span>
+                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#523A24]">Medalleros Artesanales KORTEZA</h2>
+              </div>
+              <button onclick="switchScreen('medalleros')" class="px-4 py-2 rounded-xl bg-[#9E6B3E] text-white text-xs font-bold">
+                Ver catálogo
+              </button>
+            </div>
+
+            <div id="home-medalleros-preview" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Sellos de Calidad en el Inicio -->
+      <section class="py-14 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-3xl bg-[#FCFAF6] border border-[#EAE0D0]">
+            <span class="text-xs font-extrabold uppercase text-[#9E6B3E]">01 · Vetas Únicas</span>
+            <h3 class="font-display text-xl font-bold text-[#523A24] mt-1">Madera 100% Auténtica</h3>
+            <p class="text-xs sm:text-sm text-[#7C6047] mt-1.5">Trabajamos maderas nobles como urapán, nogal, café y pino respetando su veta y color natural.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-[#FCFAF6] border border-[#EAE0D0]">
+            <span class="text-xs font-extrabold uppercase text-[#9E6B3E]">02 · Personalización</span>
+            <h3 class="font-display text-xl font-bold text-[#523A24] mt-1">Hecho a tu Gusto</h3>
+            <p class="text-xs sm:text-sm text-[#7C6047] mt-1.5">Personalizamos frases y deportes en relieve para que cada logro brille en tu hogar.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-[#FCFAF6] border border-[#EAE0D0]">
+            <span class="text-xs font-extrabold uppercase text-[#9E6B3E]">03 · Gran Capacidad</span>
+            <h3 class="font-display text-xl font-bold text-[#523A24] mt-1">+80 Medallas por Pieza</h3>
+            <p class="text-xs sm:text-sm text-[#7C6047] mt-1.5">Soportes firmes en tubo de aluminio o tornillería sobre madera rústica con capacidad para más de 80 medallas.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==========================================
+         PANTALLA 1: SOLO CATÁLOGO DE MEDALLEROS
+         ========================================== -->
+    <section id="screen-medalleros" class="screen-view hidden py-10 sm:py-14 bg-[#FCFAF6]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-[#EAE0D0] card-shadow mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#F4ECE1] text-[#9E6B3E] text-xs font-extrabold uppercase tracking-widest mb-2">
+              KORTEZA · Donde cada logro brilla
+            </span>
+            <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[#523A24]">
+              Catálogo de Medalleros en Madera
+            </h1>
+            <p class="text-[#7C6047] text-sm sm:text-base mt-1.5 max-w-2xl">
+              Haz clic en <strong>"📋 Descripción"</strong> debajo de cada medallero para desplegar sus medidas, tipo de madera, soporte y capacidad (+80 medallas).
+            </p>
+          </div>
+          <button onclick="switchScreen('inicio')" class="self-start md:self-center shrink-0 px-4 py-2.5 rounded-xl bg-[#F4ECE1] hover:bg-[#EAE0D0] text-[#523A24] text-xs font-bold border border-[#DFCBB2]">
+            Volver al Inicio
+          </button>
+        </div>
+
+        <div id="grid-medalleros" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-start"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 2: SOLO CATÁLOGO DE TABLAS DE PICAR
+         ========================================== -->
+    <section id="screen-tablas" class="screen-view hidden py-10 sm:py-14 bg-[#FCFAF6]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-[#EAE0D0] card-shadow mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#F4ECE1] text-[#9E6B3E] text-xs font-extrabold uppercase tracking-widest mb-2">
+              Cocina, Asados & Charcutería
+            </span>
+            <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[#523A24]">
+              Catálogo de Tablas de Picar
+            </h1>
+            <p class="text-[#7C6047] text-sm sm:text-base mt-1.5 max-w-2xl">
+              Tablas artesanales curadas con cera de abejas y aceite mineral de grado alimenticio.
+            </p>
+          </div>
+          <button onclick="switchScreen('inicio')" class="self-start md:self-center shrink-0 px-4 py-2.5 rounded-xl bg-[#F4ECE1] hover:bg-[#EAE0D0] text-[#523A24] text-xs font-bold border border-[#DFCBB2]">
+            Volver al Inicio
+          </button>
+        </div>
+
+                <!-- MENSAJE DE SECCIÓN EN DESARROLLO / PEDIDOS PERSONALIZADOS -->
+        <div class="mb-8 p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-[#FFFDFB] via-[#FAF4EB] to-[#FFFDFB] border-2 border-[#C89D70] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <span class="text-2xl sm:text-3xl p-2.5 bg-white rounded-2xl border border-[#DFCBB2] shadow-2xs shrink-0">🪵</span>
+            <div class="space-y-1">
+              <h3 class="font-display font-extrabold text-sm sm:text-base text-[#523A24]">
+                ¡Gracias por visitar nuestra sección de Tablas de Picar!
+              </h3>
+              <p class="text-xs sm:text-sm text-[#7C6047] leading-relaxed max-w-2xl">
+                Aún estamos terminando de subir todas las referencias a este catálogo digital. Si deseas hacer una consulta o encargar una tabla con tus medidas, maderas o grabado especial, puedes escribirnos directamente al WhatsApp y con gusto te la fabricamos.
+              </p>
+            </div>
+          </div>
+          <a href="https://wa.me/573010912880?text=Hola%20*KORTEZA*%20%F0%9F%91%8B,%20quiero%20hacer%20una%20consulta%20o%20pedido%20de%20*Tablas%20de%20Picar*." target="_blank" class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-display font-extrabold text-xs sm:text-sm shadow-md transition-all transform active:scale-95">
+            <span>💬 Consultar Tabla por WhatsApp</span>
+          </a>
+        </div>
+
+        <div id="grid-tablas" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-start"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 3: SOLO CATÁLOGO DE SILLAS Y MESAS
+         ========================================== -->
+    <section id="screen-mobiliario" class="screen-view hidden py-10 sm:py-14 bg-[#FCFAF6]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-[#EAE0D0] card-shadow mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#F4ECE1] text-[#9E6B3E] text-xs font-extrabold uppercase tracking-widest mb-2">
+              Línea Exclusiva de Autor
+            </span>
+            <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[#523A24]">
+              Catálogo de Sillas y Mesas Exclusivas
+            </h1>
+            <p class="text-[#7C6047] text-sm sm:text-base mt-1.5 max-w-2xl">
+              Mobiliario en madera maciza diseñado para transformar tus espacios con la calidez de KORTEZA.
+            </p>
+          </div>
+          <button onclick="switchScreen('inicio')" class="self-start md:self-center shrink-0 px-4 py-2.5 rounded-xl bg-[#F4ECE1] hover:bg-[#EAE0D0] text-[#523A24] text-xs font-bold border border-[#DFCBB2]">
+            Volver al Inicio
+          </button>
+        </div>
+
+                <!-- MENSAJE DE SECCIÓN EN DESARROLLO / PEDIDOS PERSONALIZADOS -->
+        <div class="mb-8 p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-[#FFFDFB] via-[#FAF4EB] to-[#FFFDFB] border-2 border-[#C89D70] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <span class="text-2xl sm:text-3xl p-2.5 bg-white rounded-2xl border border-[#DFCBB2] shadow-2xs shrink-0">🪑</span>
+            <div class="space-y-1">
+              <h3 class="font-display font-extrabold text-sm sm:text-base text-[#523A24]">
+                ¡Gracias por visitar nuestra sección de Sillas y Mesas!
+              </h3>
+              <p class="text-xs sm:text-sm text-[#7C6047] leading-relaxed max-w-2xl">
+                Aún estamos terminando de subir todas las referencias a este catálogo digital. Si deseas hacer una consulta, cotizar una mesa de comedor, mesa de centro o silla esculpida a la medida, escríbenos directamente al WhatsApp y diseñamos tu pieza de autor.
+              </p>
+            </div>
+          </div>
+          <a href="https://wa.me/573010912880?text=Hola%20*KORTEZA*%20%F0%9F%91%8B,%20quiero%20hacer%20una%20consulta%20o%20cotizaci%C3%B3n%20de%20*Sillas%20y%20Mesas*." target="_blank" class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-display font-extrabold text-xs sm:text-sm shadow-md transition-all transform active:scale-95">
+            <span>💬 Cotizar Mobiliario por WhatsApp</span>
+          </a>
+        </div>
+
+        <div id="grid-mobiliario" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-start"></div>
+      </div>
+    </section>
+
+  
+    <!-- ==========================================
+         PANTALLA 4: ¿QUIÉNES SOMOS? — HISTORIA DEPORTIVA & ORIGEN DE KORTEZA
+         ========================================== -->
+    <section id="screen-nosotros" class="screen-view hidden relative min-h-screen py-10 sm:py-16 overflow-hidden">
+      
+      <!-- FONDO COMPLETO CON LA PRIMERA FOTO (FESTIVAL DE LA MONTAÑA #70) -->
+      <div class="fixed inset-0 -z-20 bg-cover bg-center bg-no-repeat" style="background-image: url('historia_1_hero.jpg'); filter: brightness(0.42) contrast(1.08);"></div>
+      <div class="fixed inset-0 -z-10 bg-gradient-to-b from-[#2A1B0E]/80 via-[#3B2818]/75 to-[#FCFAF6]"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
+
+        <!-- BARRA SUPERIOR DE NAVEGACIÓN DE LA PANTALLA -->
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-white/95 backdrop-blur-md p-4 sm:px-6 rounded-2xl border border-[#C89D70] shadow-lg">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🏔️</span>
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#9E6B3E] block">ADN de Montaña & Ebanistería</span>
+              <h1 class="font-display font-extrabold text-lg sm:text-xl text-[#523A24]">¿Quiénes Somos? — Nuestra Historia</h1>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button onclick="switchScreen('medalleros')" class="px-4 py-2 rounded-xl bg-[#9E6B3E] hover:bg-[#875830] text-white text-xs font-extrabold shadow-xs transition-all">
+              🏅 Ver Medalleros
+            </button>
+            <button onclick="switchScreen('inicio')" class="px-4 py-2 rounded-xl bg-[#F4ECE1] hover:bg-[#EAE0D0] text-[#523A24] text-xs font-bold border border-[#DFCBB2] transition-all">
+              ← Volver al Inicio
+            </button>
+          </div>
+        </div>
+
+        <!-- BLOQUE 1: HERO BIOGRÁFICO + FOTO INSIGNIA EN LA NIEBLA -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 border-2 border-[#C89D70] shadow-2xl">
+          
+          <!-- Foto Principal Limpia -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl overflow-hidden border-2 border-[#C89D70] shadow-xl group cursor-zoom-in" ondblclick="openCustomLightbox('historia_1_hero.jpg', 'Festival de la Montaña — Manizales (Dorsal #70)', 'Trail Running de alta montaña y técnica entre la niebla')" onclick="handleCustomTap('historia_1_hero.jpg', 'Festival de la Montaña — Manizales (Dorsal #70)', 'Trail Running de alta montaña y técnica entre la niebla', event)">
+              <img src="historia_1_hero.jpg" alt="Yang Li Gómez Uribe — Festival de la Montaña #70" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 bg-[#9E6B3E] text-white text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
+                Fundador & Corredor de Trail
+              </span>
+              <button onclick="openCustomLightbox('historia_1_hero.jpg', 'Festival de la Montaña — Manizales (Dorsal #70)', 'Trail Running de alta montaña y técnica entre la niebla', event)" class="absolute bottom-3 right-3 bg-black/60 hover:bg-black/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+                <span>🔍</span> Ampliar
+              </button>
+              <div class="absolute bottom-3 left-3 right-20 text-white">
+                <p class="font-display font-extrabold text-sm leading-tight">Yang Li Gómez Uribe</p>
+                <p class="text-[11px] text-[#F4ECE1]">Festival de la Montaña, Manizales · Dorsal #70</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Texto Biográfico y Filosofía -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4ECE1] border border-[#DFCBB2] text-[#9E6B3E] text-xs font-extrabold uppercase tracking-widest">
+              <span>🏃‍♂️</span> Biografía Deportiva & Pasión por la Montaña
+            </div>
+
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-[#523A24] leading-tight">
+              Creado por un corredor de montaña, para quienes aman estar en movimiento
+            </h2>
+
+            <p class="text-sm sm:text-base text-[#6B4F35] leading-relaxed">
+              Soy <strong>Yang Li Gómez Uribe</strong>, apasionado por el movimiento en todas sus formas: corredor de <strong>montaña (Trail Running)</strong>, <strong>corredor de calle</strong>, duatleta y, en ocasiones, competidor de <strong>pista en chequeos departamentales y Juegos Universitarios</strong>. Cada terreno —desde el asfalto y el tartán hasta los senderos y páramos más exigentes de Colombia— ha forjado mi disciplina y mi forma de ver el deporte.
+            </p>
+
+            <!-- CITA DEL ORIGEN DE KORTEZA -->
+            <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-[#FAF6F0] to-[#F4ECE1] border-l-4 border-[#9E6B3E] shadow-xs space-y-2.5">
+              <h3 class="font-display font-extrabold text-base sm:text-lg text-[#523A24] flex items-center gap-2">
+                <span>🌱</span> ¿Cómo y por qué nació KORTEZA?
+              </h3>
+              <p class="text-xs sm:text-sm text-[#523A24] leading-relaxed italic">
+                "KORTEZA nació de una realidad que todo deportista vive en carne propia: <strong>entender que en las carreras no siempre se gana un primer puesto</strong>, pero cada vez que te paras en la línea de salida, vences el frío de la montaña y cruzas la meta, ya lograste algo extraordinario.
+              </p>
+              <p class="text-xs sm:text-sm text-[#523A24] leading-relaxed italic">
+                Fue allí donde me puse a pensar: <strong>¿qué podría yo crear, vender y ofrecer en las carreras</strong> para los corredores amantes del trail, de la montaña y del simple y hermoso hecho de poder correr y estar en movimiento? Así decidí unir el arte de la madera con la pasión por el deporte, diseñando piezas artesanales donde cada medalla —sea de un podio o de tu primera carrera terminada— tenga el lugar de honor que merece."
+              </p>
+            </div>
+
+            <!-- Pilares rápidos -->
+            <div class="grid grid-cols-3 gap-3 pt-1">
+              <div class="p-3 rounded-xl bg-[#FCFAF6] border border-[#EAE0D0] text-center">
+                <span class="font-display font-extrabold text-sm sm:text-base text-[#9E6B3E] block">Trail · Calle · Pista</span>
+                <span class="text-[11px] text-[#7C6047] font-semibold">Esencia Deportiva</span>
+              </div>
+              <div class="p-3 rounded-xl bg-[#FCFAF6] border border-[#EAE0D0] text-center">
+                <span class="font-display font-extrabold text-lg sm:text-xl text-[#9E6B3E] block">100%</span>
+                <span class="text-[11px] text-[#7C6047] font-semibold">Madera Artesanal</span>
+              </div>
+              <div class="p-3 rounded-xl bg-[#FCFAF6] border border-[#EAE0D0] text-center">
+                <span class="font-display font-extrabold text-lg sm:text-xl text-[#9E6B3E] block">+80</span>
+                <span class="text-[11px] text-[#7C6047] font-semibold">Medallas por Pieza</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- BLOQUE 2: CATÁLOGO DE CARRERAS, PARTICIPACIONES Y CUMBRES -->
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 border-2 border-[#C89D70] shadow-2xl space-y-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#EAE0D0] pb-5">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-[#9E6B3E] block mb-1">Trayectoria & Terreno</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#523A24]">
+                Catálogo de Carreras, Podios y Participaciones
+              </h2>
+              <p class="text-xs sm:text-sm text-[#7C6047] mt-1">
+                Haz doble clic (o toca en 🔍 Ampliar) sobre cualquier fotografía para verla en pantalla completa.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F4ECE1] text-[#523A24] text-xs font-bold border border-[#DFCBB2] self-start md:self-auto">
+              <span>🏅</span> Donde cada logro brilla
+            </span>
+          </div>
+
+          <!-- GRILLA DE FOTOS DE CARRERAS -->
+          <div id="grid-historia-carreras" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Carrera 1 -->
+            <article class="bg-[#FCFAF6] rounded-2xl overflow-hidden border border-[#DFCBB2] shadow-sm hover:shadow-xl transition-all flex flex-col group">
+              <div class="relative aspect-square overflow-hidden bg-[#2A1B0E] cursor-zoom-in" ondblclick="openCustomLightbox('historia_1_hero.jpg', 'Festival de la Montaña — Manizales (Km Vertical)', 'Agosto 2022 · 5 km (+1.000 m D+) hasta los 3.700 m.s.n.m. · 8.° Puesto General')" onclick="handleCustomTap('historia_1_hero.jpg', 'Festival de la Montaña — Manizales (Km Vertical)', 'Agosto 2022 · 5 km (+1.000 m D+) hasta los 3.700 m.s.n.m. · 8.° Puesto General', event)">
+                <img src="historia_1_hero.jpg" alt="Festival de la Montaña Manizales" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                <span class="absolute top-3 left-3 bg-white/95 text-[#523A24] text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-xs">
+                  ⛰️ Manizales · 3.700 msnm
+                </span>
+                <span class="absolute top-3 right-3 bg-[#9E6B3E] text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-xs">
+                  🏅 8.° General
+                </span>
+                <button onclick="openCustomLightbox('historia_1_hero.jpg', 'Festival de la Montaña — Manizales (Km Vertical)', 'Agosto 2022 · 5 km (+1.000 m D+) hasta los 3.700 m.s.n.m. · 8.° Puesto General', event)" class="absolute bottom-2.5 right-2.5 bg-black/60 hover:bg-black/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">
+                  🔍 Ampliar
+                </button>
+              </div>
+              <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] font-extrabold text-[#9E6B3E] uppercase tracking-wider">Agosto 2022 · Km Vertical 5K (+1.000m D+)</span>
+                  <h3 class="font-display font-extrabold text-base text-[#523A24]">Festival de la Montaña — Manizales</h3>
+                  <p class="text-xs text-[#6B4F35] leading-relaxed mt-1">
+                    Un durísimo Kilómetro Vertical de 5 km con 1.000 metros de desnivel positivo terminando a casi 3.700 m.s.n.m. Una prueba sufrida al límite en condiciones extremas donde vas subiendo todo el tiempo mientras falta el oxígeno, logrando el <strong>8.° lugar en la General</strong> frente a un gran lote de corredores élite.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Carrera 2 -->
+            <article class="bg-[#FCFAF6] rounded-2xl overflow-hidden border border-[#DFCBB2] shadow-sm hover:shadow-xl transition-all flex flex-col group">
+              <div class="relative aspect-square overflow-hidden bg-[#2A1B0E] cursor-zoom-in" ondblclick="openCustomLightbox('historia_2_merrell.jpg', 'Merrell Trail Tour — Guatapé, Antioquia', 'Julio 2023 · Distancia 10K Trail · 🥈 2.° Puesto · Atleta Invitado')" onclick="handleCustomTap('historia_2_merrell.jpg', 'Merrell Trail Tour — Guatapé, Antioquia', 'Julio 2023 · Distancia 10K Trail · 🥈 2.° Puesto · Atleta Invitado', event)">
+                <img src="historia_2_merrell.jpg" alt="Merrell Trail Tour Guatapé 2023" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                <span class="absolute top-3 left-3 bg-white/95 text-[#523A24] text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-xs">
+                  🏁 Guatapé · Antioquia
+                </span>
+                <span class="absolute top-3 right-3 bg-[#9E6B3E] text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-xs">
+                  🥈 2.° Puesto · 10K
+                </span>
+                <button onclick="openCustomLightbox('historia_2_merrell.jpg', 'Merrell Trail Tour — Guatapé, Antioquia', 'Julio 2023 · Distancia 10K Trail · 🥈 2.° Puesto · Atleta Invitado', event)" class="absolute bottom-2.5 right-2.5 bg-black/60 hover:bg-black/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">
+                  🔍 Ampliar
+                </button>
+              </div>
+              <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] font-extrabold text-[#9E6B3E] uppercase tracking-wider">Julio 2023 · 10K Trail · 2.° Puesto</span>
+                  <h3 class="font-display font-extrabold text-base text-[#523A24]">Merrell Trail Tour — Guatapé</h3>
+                  <p class="text-xs text-[#6B4F35] leading-relaxed mt-1">
+                    Atleta invitado por la organización <strong>Aire Libre y Aventura</strong> y <strong>Merrell</strong> en Guatapé, Antioquia. Pese a sufrir una fuerte gripa esa semana que puso en duda la participación, decidí tomar la partida en los 10K de trail sin estar al 100% y logré quedarme con el <strong>2.° puesto del podio</strong>.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Carrera 3: SILVIA CAUCA TRAIL (CARRUSEL 2 FOTOS) -->
+            <article class="bg-[#FCFAF6] rounded-2xl overflow-hidden border border-[#DFCBB2] shadow-sm hover:shadow-xl transition-all flex flex-col group select-none">
+              <div class="relative aspect-square overflow-hidden bg-[#2A1B0E] cursor-zoom-in" ondblclick="openSilviaLightbox(event)" onclick="handleSilviaTap(event)">
+                <img id="silvia-carousel-img" src="historia_4_puente.jpg" alt="Silvia Trail Ancestral — Cauca" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-300" />
+                
+                <span class="absolute top-3 left-3 bg-white/95 text-[#523A24] text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-xs z-10">
+                  ⛰️ Silvia · 2.500–3.000 msnm
+                </span>
+                <span class="absolute top-3 right-3 bg-[#9E6B3E] text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-xs z-10">
+                  🏅 6.° General
+                </span>
+
+                <!-- Contador Carrusel -->
+                <div id="silvia-carousel-counter" class="absolute bottom-2.5 left-3 bg-black/65 backdrop-blur-xs text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full z-10">
+                  1/2 📸
+                </div>
+
+                <!-- Flechas del Carrusel -->
+                <button onclick="changeSilviaSlide(-1, event)" aria-label="Foto anterior" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#523A24] border border-[#DFCBB2] shadow-md flex items-center justify-center font-bold text-sm transition-all hover:scale-110 active:scale-95 z-20">
+                  ❮
+                </button>
+                <button onclick="changeSilviaSlide(1, event)" aria-label="Siguiente foto" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#523A24] border border-[#DFCBB2] shadow-md flex items-center justify-center font-bold text-sm transition-all hover:scale-110 active:scale-95 z-20">
+                  ❯
+                </button>
+
+                <!-- Puntos indicadores -->
+                <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-xs z-20">
+                  <span id="silvia-dot-0" onclick="setSilviaSlide(0, event)" class="cursor-pointer transition-all duration-200 w-3.5 h-1.5 bg-white rounded-full"></span>
+                  <span id="silvia-dot-1" onclick="setSilviaSlide(1, event)" class="cursor-pointer transition-all duration-200 w-1.5 h-1.5 bg-white/60 hover:bg-white rounded-full"></span>
+                </div>
+
+                <button onclick="openSilviaLightbox(event)" class="absolute bottom-2.5 right-2.5 bg-black/60 hover:bg-black/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-full z-20">
+                  🔍 Ampliar
+                </button>
+              </div>
+              <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] font-extrabold text-[#9E6B3E] uppercase tracking-wider">Mayo 2022 · 10K Trail (13K Reales) · 6.° Puesto General</span>
+                  <h3 class="font-display font-extrabold text-base text-[#523A24]">Silvia Trail Ancestral — Cauca</h3>
+                  <p class="text-xs text-[#6B4F35] leading-relaxed mt-1">
+                    Corrí los 10K —que en realidad fueron cerca de 13 km— a una exigente altitud entre los <strong>2.500 y 3.000 m.s.n.m.</strong> en Silvia, Cauca. Por no hidratarme lo suficiente en carrera me fundí prácticamente en el kilómetro 8, pero aguantando hasta la meta logré quedarme con el <strong>6.° puesto en la General</strong>.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Carrera 5 -->
+            <article class="bg-[#FCFAF6] rounded-2xl overflow-hidden border border-[#DFCBB2] shadow-sm hover:shadow-xl transition-all flex flex-col group">
+              <div class="relative aspect-square overflow-hidden bg-[#2A1B0E] cursor-zoom-in" ondblclick="openCustomLightbox('historia_6_duatlon.jpg', 'Duatlón Xtrail — Piedra del Canadá', '17 de Julio de 2022 · Trail Running + Ciclismo MTB · Dorsal #004')" onclick="handleCustomTap('historia_6_duatlon.jpg', 'Duatlón Xtrail — Piedra del Canadá', '17 de Julio de 2022 · Trail Running + Ciclismo MTB · Dorsal #004', event)">
+                <img src="historia_6_duatlon.jpg" alt="Duatlón Xtrail Piedra del Canadá" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                <span class="absolute top-3 left-3 bg-white/95 text-[#523A24] text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-xs">
+                  🚵‍♂️ Duatlón Xtrail · #004
+                </span>
+                <button onclick="openCustomLightbox('historia_6_duatlon.jpg', 'Duatlón Xtrail — Piedra del Canadá', '17 de Julio de 2022 · Trail Running + Ciclismo MTB · Dorsal #004', event)" class="absolute bottom-2.5 right-2.5 bg-black/60 hover:bg-black/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">
+                  🔍 Ampliar
+                </button>
+              </div>
+              <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] font-extrabold text-[#9E6B3E] uppercase tracking-wider">Julio 2022 · Dorsal #004</span>
+                  <h3 class="font-display font-extrabold text-base text-[#523A24]">Duatlón Xtrail — Piedra del Canadá</h3>
+                  <p class="text-xs text-[#6B4F35] leading-relaxed mt-1">
+                    Combinando la potencia del ciclismo de montaña (MTB) con el trail running por senderos boscosos de alta exigencia.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Carrera 6 -->
+            <article class="bg-[#FCFAF6] rounded-2xl overflow-hidden border border-[#DFCBB2] shadow-sm hover:shadow-xl transition-all flex flex-col group">
+              <div class="relative aspect-square overflow-hidden bg-[#2A1B0E] cursor-zoom-in" ondblclick="openCustomLightbox('historia_3_salento.jpg', 'Salento Trail Challenge — Quindío', 'Mirador de Salento · Espíritu de montaña y comunidad runner')" onclick="handleCustomTap('historia_3_salento.jpg', 'Salento Trail Challenge — Quindío', 'Mirador de Salento · Espíritu de montaña y comunidad runner', event)">
+                <img src="historia_3_salento.jpg" alt="Salento Trail Challenge" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                <span class="absolute top-3 left-3 bg-white/95 text-[#523A24] text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-xs">
+                  🌲 Salento · Quindío
+                </span>
+                <button onclick="openCustomLightbox('historia_3_salento.jpg', 'Salento Trail Challenge — Quindío', 'Mirador de Salento · Espíritu de montaña y comunidad runner', event)" class="absolute bottom-2.5 right-2.5 bg-black/60 hover:bg-black/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">
+                  🔍 Ampliar
+                </button>
+              </div>
+              <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] font-extrabold text-[#9E6B3E] uppercase tracking-wider">Eje Cafetero · Trail Running</span>
+                  <h3 class="font-display font-extrabold text-base text-[#523A24]">Salento Trail Challenge</h3>
+                  <p class="text-xs text-[#6B4F35] leading-relaxed mt-1">
+                    La alegría de compartir la montaña, contemplar los paisajes que inspiran los relieves de madera de KORTEZA y celebrar la vida en movimiento.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- LLAMADO A LA ACCIÓN INFERIOR -->
+          <div class="p-6 rounded-2xl bg-gradient-to-r from-[#523A24] to-[#6B4F35] text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+            <div class="space-y-1 text-center sm:text-left">
+              <h3 class="font-display font-extrabold text-lg">¿Listo para darle un lugar de honor a tus medallas?</h3>
+              <p class="text-xs sm:text-sm text-[#EAE0D0]">
+                Cada medallero de KORTEZA está tallado con la misma pasión con la que corremos la montaña.
+              </p>
+            </div>
+            <button onclick="switchScreen('medalleros')" class="shrink-0 px-6 py-3 rounded-xl bg-[#C89D70] hover:bg-[#B68456] text-[#2A1B0E] font-display font-extrabold text-xs sm:text-sm shadow-md transition-all">
+              Explorar Catálogo de Medalleros →
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         PANTALLA 5 (OCULTA): ESTUDIO PRIVADO KORTEZA (ADMIN)
+         Solo accesible con ?estudio y autenticacion real en Supabase
+         ========================================== -->
+    <section id="screen-admin" class="screen-view hidden py-10 sm:py-14 bg-[#FCFAF6] min-h-screen">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+        <!-- CABECERA PRIVADA -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#C89D70] card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-[#F4ECE1] border border-[#DFCBB2] flex items-center justify-center text-2xl shrink-0">
+              🔐
+            </div>
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#9E6B3E] block">Acceso Privado · Solo Fundador</span>
+              <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-[#523A24]">Estudio Privado KORTEZA</h1>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 self-start sm:self-center">
+            <button id="admin-logout-btn" onclick="adminSignOut()" class="hidden px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-extrabold border border-red-200 transition-colors">
+              Cerrar Sesión 🔒
+            </button>
+            <button onclick="switchScreen('inicio')" class="px-4 py-2.5 rounded-xl bg-[#F4ECE1] hover:bg-[#EAE0D0] text-[#523A24] text-xs font-bold border border-[#DFCBB2] transition-colors">
+              ← Ir a la Tienda
+            </button>
+          </div>
+        </div>
+
+        <!-- CAJA DE INICIO DE SESIÓN (BLOQUEADO POR DEFECTO) -->
+        <div id="admin-login-box" class="max-w-md mx-auto bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#C89D70] shadow-xl space-y-5">
+          <div class="text-center space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#F4ECE1] text-[#9E6B3E] text-[11px] font-extrabold uppercase tracking-wider">
+              Protegido por Servidor
+            </span>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#523A24]">Iniciar Sesión</h2>
+            <p class="text-xs sm:text-sm text-[#7C6047]">
+              Ingresa con tu correo y contraseña autorizados para subir medalleros o actualizar tu historia deportiva.
+            </p>
+          </div>
+
+          <div id="admin-setup-notice" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-900 space-y-1.5">
+            <p class="font-bold">⚙️ Falta conectar tu base de datos Supabase</p>
+            <p class="leading-relaxed">
+              Cuando crees tu proyecto gratuito en Supabase y peguemos tu <code>URL</code> y <code>Anon Key</code> en la configuración, podrás iniciar sesión desde aquí en cualquier celular o computador.
+            </p>
+          </div>
+
+          <form onsubmit="adminSignIn(event)" class="space-y-4">
+            <div>
+              <label for="admin-email" class="block text-xs font-bold text-[#523A24] uppercase tracking-wider mb-1">Correo Electrónico</label>
+              <input type="email" id="admin-email" required placeholder="yangligomezuribe0@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-[#DFCBB2] bg-[#FCFAF6] text-sm text-[#523A24] focus:outline-none focus:ring-2 focus:ring-[#9E6B3E]" />
+            </div>
+            <div>
+              <label for="admin-password" class="block text-xs font-bold text-[#523A24] uppercase tracking-wider mb-1">Contraseña</label>
+              <input type="password" id="admin-password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-[#DFCBB2] bg-[#FCFAF6] text-sm text-[#523A24] focus:outline-none focus:ring-2 focus:ring-[#9E6B3E]" />
+            </div>
+            <p id="admin-login-error" class="hidden text-xs font-bold text-red-600 bg-red-50 p-3 rounded-xl border border-red-200"></p>
+            <button type="submit" id="admin-login-btn" class="w-full py-3 px-5 rounded-2xl bg-[#9E6B3E] hover:bg-[#875830] text-white font-display font-extrabold text-sm shadow-md transition-all">
+              Entrar al Estudio KORTEZA →
+            </button>
+          </form>
+        </div>
+
+        <!-- PANEL PRIVADO AUTENTICADO (SOLO VISIBLE CON SESIÓN REAL ACTIVA) -->
+        <div id="admin-dashboard-box" class="hidden space-y-8">
+          
+          <!-- SELECTOR DE MODO -->
+          <div class="bg-[#F4ECE1] p-1.5 rounded-2xl border border-[#DFCBB2] flex flex-col sm:flex-row gap-1.5">
+            <button id="admin-tab-btn-product" onclick="switchAdminTab('product')" class="flex-1 py-3 px-4 rounded-xl bg-[#9E6B3E] text-white font-display font-extrabold text-sm shadow-xs transition-all">
+              🏅 Subir Producto (Medalleros / Catálogo)
+            </button>
+            <button id="admin-tab-btn-story" onclick="switchAdminTab('story')" class="flex-1 py-3 px-4 rounded-xl bg-transparent hover:bg-white/70 text-[#523A24] font-display font-bold text-sm transition-all">
+              🏔️ Subir a Mi Historia (¿Quiénes Somos?)
+            </button>
+          </div>
+
+          <!-- TAB 1: SUBIR PRODUCTO -->
+          <div id="admin-tab-product" class="space-y-8">
+            <form id="adm-prod-form" onsubmit="publishAdminProduct(event)" class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#C89D70] card-shadow space-y-5">
+              <div class="border-b border-[#EAE0D0] pb-4 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 id="adm-prod-heading" class="font-display text-xl font-extrabold text-[#523A24]">Publicar Nuevo Producto en la Tienda</h2>
+                  <p class="text-xs text-[#7C6047] mt-0.5">Sube una o varias fotos, escribe sus medidas/descripción y quedará en vivo para todos los clientes.</p>
+                </div>
+                <button type="button" id="adm-prod-restore" onclick="updateProductTemplate(true)" class="px-3.5 py-2 rounded-xl bg-[#F4ECE1] hover:bg-[#EAE0D0] text-[#523A24] text-xs font-bold border border-[#DFCBB2] transition-colors">
+                  ✨ Restaurar plantilla
+                </button>
+                <button type="button" id="adm-prod-cancel" onclick="resetAdminProductForm()" class="hidden px-3.5 py-2 rounded-xl border border-[#DFCBB2] text-[#523A24] text-xs font-bold">Cancelar edición</button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="adm-prod-category" class="block text-xs font-bold text-[#523A24] uppercase tracking-wider mb-1">Categoría *</label>
+                  <select id="adm-prod-category" onchange="if (editingProductId === null) updateProductTemplate()" class="w-full px-4 py-2.5 rounded-xl border border-[#DFCBB2] bg-[#FCFAF6] text-sm text-[#523A24] font-semibold focus:outline-none focus:ring-2 focus:ring-[#9E6B3E]">
+                    <option value="medalleros">🏅 Medalleros</option>
+                    <option value="tablas">🪵 Tablas de Picar</option>
+                    <option value="mobiliario">🪑 Sillas y Mesas</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="adm-prod-price" class="block text-xs font-bold text-[#523A24] uppercase tracking-wider mb-1">Precio en Pesos COP *</label>
+                  <input type="number" id="adm-prod-price" required min="1000" step="500" placeholder="Ej: 90000" class="w-full px-4 py-2.5 rounded-xl border border-[#DFCBB2] bg-[#FCFAF6] text-sm text-[#523A24] focus:outline-none focus:ring-2 focus:ring-[#9E6B3E]" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="adm-prod-name" class="block text-xs font-bold text-[#523A24] uppercase tracking-wider mb-1">Nombre del Medallero / Pieza *</label>
+                  <input type="text" id="adm-prod-name" required placeholder='Ej: Medallero "Cumbres Nevadas" — Guapinol' class="w-full px-4 py-2.5 rounded-xl border border-[#DFCBB2] bg-[#FCFAF6] text-sm text-[#523A24] focus:outline-none focus:ring-2 focus:ring-[#9E6B3E]" />
+                </div>
+                <div>
+                  <label for="adm-prod-badge" class="block text-xs font-bold text-[#523A24] uppercase tracking-wider mb-1">Etiqueta Corta *</label>
+                  <input type="text" id="adm-prod-badge" required placeholder="Ej: Montañas Nevadas / Soporte en Aluminio" class="w-full px-4 py-2.5 rounded-xl border border-[#DFCBB2] bg-[#FCFAF6] text-sm text-[#523A24] focus:outline-none focus:ring-2 focus:ring-[#9E6B3E]" />
+                </div>
+              </div>
+
+              <div>
+                <label for="adm-prod-wood" class="block text-xs font-bold text-[#523A24] uppercase tracking-wider mb-1">Maderas Utilizadas *</label>
+                <input type="text" id="adm-prod-wood" required placeholder="Ej: Maderas Guapinol y Urapán Semirrústico" class="w-full px-4 py-2.5 rounded-xl border border-[#DFCBB2] bg-[#FCFAF6] text-sm text-[#523A24] focus:outline-none focus:ring-2 focus:ring-[#9E6B3E]" />
+              </div>
+
+              <div>
+                <label for="adm-prod-specs" class="block text-xs font-bold text-[#523A24] uppercase tracking-wider mb-1">Descripción y Características * <span class="font-normal normal-case text-[#7C6047]">(una característica por línea)</span></label>
+                <textarea id="adm-prod-specs" required rows="7" class="w-full px-4 py-3 rounded-xl border border-[#DFCBB2] bg-[#FCFAF6] text-sm text-[#523A24] focus:outline-none focus:ring-2 focus:ring-[#9E6B3E]"></textarea>
+              </div>
+
+              <!-- SUBIDA MÚLTIPLE DE FOTOS DE PRODUCTO -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-[#FCFAF6] border-2 border-dashed border-[#C89D70] space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-[#523A24] block">📸 Fotos del Producto (1 o varias) *</span>
+                    <span class="text-[11px] text-[#7C6047]">Si subes varias fotos, se creará automáticamente un carrusel deslizable.</span>
+                  </div>
+                  <label for="adm-prod-files" class="cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#9E6B3E] hover:bg-[#875830] text-white text-xs font-bold shadow-xs transition-all shrink-0">
+                    <span>+ Elegir Fotos</span>
+                  </label>
+                  <input type="file" id="adm-prod-files" accept="image/*" multiple class="hidden" onchange="handleAdminFilesSelect('product', this.files)" />
+                </div>
+                <div id="adm-prod-preview" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+              </div>
+
+              <button type="submit" id="adm-prod-submit" class="w-full py-3.5 px-6 rounded-2xl bg-[#9E6B3E] hover:bg-[#875830] text-white font-display font-extrabold text-sm sm:text-base shadow-md transition-all">
+                ✨ Publicar Producto en la Tienda
+              </button>
+            </form>
+
+            <!-- LISTA DE PRODUCTOS DINÁMICOS -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-[#DFCBB2] shadow-sm space-y-4">
+              <h3 class="font-display text-lg font-extrabold text-[#523A24]">Productos Publicados Online (Editable)</h3>
+              <div id="adm-prod-list" class="space-y-3 text-xs text-[#7C6047]">
+                <p>No has agregado productos dinámicos todavía.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: SUBIR A MI HISTORIA / CARRERAS -->
+          <div id="admin-tab-story" class="hidden space-y-8">
+            <form onsubmit="publishAdminStory(event)" class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#C89D70] card-shadow space-y-5">
+              <div class="border-b border-[#EAE0D0] pb-4">
+                <h2 class="font-display text-xl font-extrabold text-[#523A24]">Agregar Carrera o Momento a "¿Quiénes Somos?"</h2>
+                <p class="text-xs text-[#7C6047] mt-0.5">Sube una o varias fotos de tu competencia o historia y escribe su reseña con la misma estética de la página.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="adm-story-title" class="block text-xs font-bold text-[#523A24] uppercase tracking-wider mb-1">Nombre de la Carrera o Momento *</label>
+                  <input type="text" id="adm-story-title" required placeholder="Ej: Chicamocha Canyon Race — 21K" class="w-full px-4 py-2.5 rounded-xl border border-[#DFCBB2] bg-[#FCFAF6] text-sm text-[#523A24] focus:outline-none focus:ring-2 focus:ring-[#9E6B3E]" />
+                </div>
+                <div>
+                  <label for="adm-story-meta" class="block text-xs font-bold text-[#523A24] uppercase tracking-wider mb-1">Fecha y Distancia (Encabezado) *</label>
+                  <input type="text" id="adm-story-meta" required placeholder="Ej: Noviembre 2024 · 21K Trail (+1.200m D+)" class="w-full px-4 py-2.5 rounded-xl border border-[#DFCBB2] bg-[#FCFAF6] text-sm text-[#523A24] focus:outline-none focus:ring-2 focus:ring-[#9E6B3E]" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="adm-story-location" class="block text-xs font-bold text-[#523A24] uppercase tracking-wider mb-1">Ubicación / Altitud (Etiqueta Izquierda)</label>
+                  <input type="text" id="adm-story-location" placeholder="Ej: ⛰️ Santander · Cañón" class="w-full px-4 py-2.5 rounded-xl border border-[#DFCBB2] bg-[#FCFAF6] text-sm text-[#523A24] focus:outline-none focus:ring-2 focus:ring-[#9E6B3E]" />
+                </div>
+                <div>
+                  <label for="adm-story-badge" class="block text-xs font-bold text-[#523A24] uppercase tracking-wider mb-1">Puesto o Logro (Etiqueta Derecha, opcional)</label>
+                  <input type="text" id="adm-story-badge" placeholder="Ej: 🏅 3.° Categoría / Finisher" class="w-full px-4 py-2.5 rounded-xl border border-[#DFCBB2] bg-[#FCFAF6] text-sm text-[#523A24] focus:outline-none focus:ring-2 focus:ring-[#9E6B3E]" />
+                </div>
+              </div>
+
+              <div>
+                <label for="adm-story-desc" class="block text-xs font-bold text-[#523A24] uppercase tracking-wider mb-1">Descripción / Tu Historia en la Carrera *</label>
+                <textarea id="adm-story-desc" required rows="4" placeholder="Cuenta cómo viviste esa carrera, la altitud, el terreno, el puesto alcanzado o el recuerdo que te dejó..." class="w-full px-4 py-3 rounded-xl border border-[#DFCBB2] bg-[#FCFAF6] text-sm text-[#523A24] focus:outline-none focus:ring-2 focus:ring-[#9E6B3E]"></textarea>
+              </div>
+
+              <!-- SUBIDA MÚLTIPLE DE FOTOS DE HISTORIA -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-[#FCFAF6] border-2 border-dashed border-[#C89D70] space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-[#523A24] block">📸 Fotos de la Carrera (1 o varias) *</span>
+                    <span class="text-[11px] text-[#7C6047]">Si subes varias, aparecerá un carrusel deslizable igual al de Silvia, Cauca.</span>
+                  </div>
+                  <label for="adm-story-files" class="cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#9E6B3E] hover:bg-[#875830] text-white text-xs font-bold shadow-xs transition-all shrink-0">
+                    <span>+ Elegir Fotos</span>
+                  </label>
+                  <input type="file" id="adm-story-files" accept="image/*" multiple class="hidden" onchange="handleAdminFilesSelect('story', this.files)" />
+                </div>
+                <div id="adm-story-preview" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+              </div>
+
+              <button type="submit" id="adm-story-submit" class="w-full py-3.5 px-6 rounded-2xl bg-[#9E6B3E] hover:bg-[#875830] text-white font-display font-extrabold text-sm sm:text-base shadow-md transition-all">
+                🏔️ Publicar en "Nuestra Historia"
+              </button>
+            </form>
+
+            <!-- LISTA DE HISTORIAS DINÁMICAS -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-[#DFCBB2] shadow-sm space-y-4">
+              <h3 class="font-display text-lg font-extrabold text-[#523A24]">Publicaciones Agregadas en Historia</h3>
+              <div id="adm-story-list" class="space-y-3 text-xs text-[#7C6047]">
+                <p>No has agregado historias dinámicas todavía.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  <!-- BOTÓN FLOTANTE PRIVADO (SOLO VISIBLE CON SESIÓN REAL ACTIVA DEL FUNDADOR) -->
+  <button id="admin-floating-return" onclick="switchScreen('admin')" class="hidden fixed bottom-5 left-5 z-40 px-4 py-2.5 rounded-2xl bg-[#523A24] hover:bg-[#3d2a1a] text-white font-display font-extrabold text-xs border-2 border-[#C89D70] shadow-2xl flex items-center gap-2 transition-all">
+    <span>🔐</span>
+    <span>Estudio Privado</span>
+  </button>
+
+  </main>
+
+  <!-- SECCIÓN DE CONTACTO E INFORMACIÓN EN LA PARTE INFERIOR DE LA PÁGINA -->
+    <!-- ==========================================
+       SECCIÓN: BUZÓN DE SUGERENCIAS KORTEZA
+       ========================================== -->
+  <section class="bg-gradient-to-b from-white to-[#F4ECE1] py-14 px-4 sm:px-6 lg:px-8 border-t-2 border-[#DFCBB2]">
+    <div class="max-w-2xl mx-auto text-center space-y-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-[#FAF6F0] text-[#9E6B3E] rounded-full text-xs font-bold uppercase tracking-wider border border-[#DFCBB2]">
+        <span>📬 Tu Opinión Construye KORTEZA</span>
+      </div>
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#523A24]">
+        Buzón de Sugerencias
+      </h2>
+      <p class="text-xs sm:text-sm text-[#7C6047] max-w-lg mx-auto">
+        ¿Tienes una idea para un nuevo modelo de medallero, sugerencia de medidas o mejora para nuestro taller? Escríbela aquí con total libertad.
+      </p>
+
+      <!-- FORMULARIO DIRECTO -->
+      <form id="suggestion-form" name="sugerencias-korteza" method="POST" data-netlify="true" onsubmit="submitSuggestion(event)" class="mt-6 bg-white p-5 sm:p-7 rounded-3xl border-2 border-[#C89D70] shadow-md space-y-4 text-left">
+        <input type="hidden" name="form-name" value="sugerencias-korteza" />
+        <div>
+          <label for="sugg-name" class="block text-xs font-bold text-[#523A24] uppercase tracking-wider mb-1">Tu Nombre o Apodo (Opcional)</label>
+          <input type="text" id="sugg-name" name="nombre" placeholder="Ej: Carlos Gómez" class="w-full px-4 py-2.5 rounded-xl border border-[#DFCBB2] bg-[#FCFAF6] text-sm text-[#523A24] focus:outline-none focus:ring-2 focus:ring-[#9E6B3E] transition-all" />
+        </div>
+
+        <div>
+          <label for="sugg-text" class="block text-xs font-bold text-[#523A24] uppercase tracking-wider mb-1">Tu Sugerencia o Idea *</label>
+          <textarea id="sugg-text" name="sugerencia" required rows="3" placeholder="Ej: Me gustaría un medallero con silueta de ciclismo de ruta, o que tenga espacio para fotos..." class="w-full px-4 py-2.5 rounded-xl border border-[#DFCBB2] bg-[#FCFAF6] text-sm text-[#523A24] focus:outline-none focus:ring-2 focus:ring-[#9E6B3E] transition-all resize-none"></textarea>
+        </div>
+
+        <button type="submit" id="sugg-submit-btn" class="w-full py-3 px-5 rounded-2xl bg-[#9E6B3E] hover:bg-[#875830] text-white font-display font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+          <span>Enviar Sugerencia</span>
+          <span>✨</span>
+        </button>
+
+        <!-- MENSAJE DE AGRADECIMIENTO SILENCIOSO (SIN REDIRIGIR) -->
+        <div id="sugg-success-msg" class="hidden p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-center space-y-1">
+          <p class="font-display font-extrabold text-sm text-emerald-900 flex items-center justify-center gap-1.5">
+            <span>🎉</span> ¡Gracias por enviar tus sugerencias!
+          </p>
+          <p class="text-xs text-emerald-700">
+            Tu opinión es muy valiosa para nosotros y nos ayuda a seguir perfeccionando nuestras piezas artesanales.
+          </p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-[#F4ECE1] border-t-2 border-[#DFCBB2] pt-12 pb-8 text-[#523A24] mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#DFCBB2]">
+        <div class="flex items-center gap-4">
+          <img id="footer-logo" alt="Logo KORTEZA" class="h-14 w-auto object-contain" />
+          <div>
+            <p class="font-display text-base font-extrabold text-[#9E6B3E] uppercase tracking-wider">Donde cada logro brilla</p>
+            <p class="text-xs sm:text-sm text-[#7C6047]">Contáctanos para pedidos directos o diseños personalizados en madera</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 text-xs font-bold text-[#523A24]">
+          <button onclick="switchScreen('inicio')" class="px-3.5 py-2 rounded-xl bg-white border border-[#DFCBB2] hover:bg-[#9E6B3E] hover:text-white transition-colors">Inicio</button>
+          <button onclick="switchScreen('nosotros')" class="px-3.5 py-2 rounded-xl bg-white border border-[#DFCBB2] hover:bg-[#9E6B3E] hover:text-white transition-colors">¿Quiénes Somos?</button>
+          <button onclick="switchScreen('medalleros')" class="px-3.5 py-2 rounded-xl bg-white border border-[#DFCBB2] hover:bg-[#9E6B3E] hover:text-white transition-colors">Medalleros</button>
+          <button onclick="switchScreen('tablas')" class="px-3.5 py-2 rounded-xl bg-white border border-[#DFCBB2] hover:bg-[#9E6B3E] hover:text-white transition-colors">Tablas de Picar</button>
+          <button onclick="switchScreen('mobiliario')" class="px-3.5 py-2 rounded-xl bg-white border border-[#DFCBB2] hover:bg-[#9E6B3E] hover:text-white transition-colors">Sillas y Mesas</button>
+        </div>
+      </div>
+
+            <!-- Tarjetas de Contacto Directo en la Parte Inferior -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <!-- INSTAGRAM -->
+        <a href="https://instagram.com/korteza_pro" target="_blank" rel="noopener noreferrer" class="bg-white p-4 rounded-2xl border border-[#DFCBB2] hover:border-[#9E6B3E] hover:shadow-md shadow-2xs flex items-center gap-3.5 transition-all group">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-xs transition-transform group-hover:scale-105" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);">
+            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#9E6B3E] block">Instagram</span>
+            <span class="font-display text-sm sm:text-base font-extrabold text-[#523A24] truncate block">@korteza_pro</span>
+          </div>
+        </a>
+
+        <!-- WHATSAPP -->
+        <a href="https://wa.me/573010912880?text=Hola%20KORTEZA,%20quiero%20informaci%C3%B3n%20sobre%20sus%20productos" target="_blank" rel="noopener noreferrer" class="bg-white p-4 rounded-2xl border border-[#DFCBB2] hover:border-[#9E6B3E] hover:shadow-md shadow-2xs flex items-center gap-3.5 transition-all group">
+          <div class="w-11 h-11 rounded-xl bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-xs transition-transform group-hover:scale-105">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 448 512">
+              <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#9E6B3E] block">WhatsApp</span>
+            <span class="font-display text-sm sm:text-base font-extrabold text-[#523A24] truncate block">301 091 2880</span>
+          </div>
+        </a>
+
+        <!-- TELÉFONO -->
+        <a href="tel:+573010912880" class="bg-white p-4 rounded-2xl border border-[#DFCBB2] hover:border-[#9E6B3E] hover:shadow-md shadow-2xs flex items-center gap-3.5 transition-all group">
+          <div class="w-11 h-11 rounded-xl bg-[#9E6B3E] text-white flex items-center justify-center shrink-0 shadow-xs transition-transform group-hover:scale-105">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#9E6B3E] block">Teléfono</span>
+            <span class="font-display text-sm sm:text-base font-extrabold text-[#523A24] truncate block">301 091 2880</span>
+          </div>
+        </a>
+
+        <!-- CORREO ELECTRÓNICO (GMAIL) -->
+        <a href="mailto:yangligomezuribe0@gmail.com" class="bg-white p-4 rounded-2xl border border-[#DFCBB2] hover:border-[#9E6B3E] hover:shadow-md shadow-2xs flex items-center gap-3.5 transition-all group">
+          <div class="w-11 h-11 rounded-xl bg-[#FCFAF6] border border-[#EAE0D0] flex items-center justify-center shrink-0 shadow-xs transition-transform group-hover:scale-105">
+            <svg class="w-6 h-6" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M2 6.5V18c0 1.1.9 2 2 2h2V9.8l6 4.5 6-4.5V20h2c1.1 0 2-.9 2-2V6.5c0-1.8-2.1-2.8-3.5-1.7L12 9.8 5.5 4.8C4.1 3.7 2 4.7 2 6.5z"/>
+              <path fill="#EA4335" d="M6 9.8L12 14.3 18 9.8V5l-6 4.5L6 5z"/>
+              <path fill="#34A853" d="M18 9.8V20h2c1.1 0 2-.9 2-2V6.8l-4 3z"/>
+              <path fill="#FBBC04" d="M22 6.5c0-1.8-2.1-2.8-3.5-1.7L18 5.2v4.6l4-3v-.3z"/>
+              <path fill="#C5221F" d="M2 6.5v.3l4 3V5.2l-.5-.4C4.1 3.7 2 4.7 2 6.5z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#9E6B3E] block">Correo Electrónico</span>
+            <span class="font-display text-xs sm:text-sm font-extrabold text-[#523A24] truncate block">yangligomezuribe0@gmail.com</span>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="pt-4 border-t border-[#DFCBB2] text-center text-xs text-[#7C6047]">
+        © 2026 KORTEZA · Hecho a mano en madera auténtica.
+      </div>
+    </div>
+  </footer>
+
+  <!-- CARRITO LATERAL DE COMPRA DIRECTA -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-[#523A24]/40 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#FCFAF6] shadow-2xl flex flex-col justify-between border-l border-[#EAE0D0]">
+      <div class="p-6 bg-[#F4ECE1] border-b border-[#DFCBB2] flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#9E6B3E] block">Compra Directa</span>
+          <h3 class="font-display text-2xl font-extrabold text-[#523A24]">Tu Pedido KORTEZA</h3>
+        </div>
+        <button onclick="toggleCart()" class="w-9 h-9 rounded-xl bg-white text-[#523A24] font-bold border border-[#DFCBB2]">Cerrar</button>
+      </div>
+
+      <div id="cart-items" class="p-6 flex-1 overflow-y-auto space-y-3"></div>
+
+      <div class="p-6 bg-white border-t border-[#EAE0D0] space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#523A24] mb-1">Frase o Nombre para Personalizar (Opcional)</label>
+          <input id="cart-engraving" type="text" placeholder="Ej. Trail Running / Nombre" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFAF6] border border-[#DFCBB2] text-xs sm:text-sm text-[#523A24]" />
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-bold text-[#7C6047]">Total a Pagar:</span>
+          <span id="cart-total" class="font-display text-2xl font-extrabold text-[#523A24]">$0 COP</span>
+        </div>
+        <button onclick="checkoutOrder()" class="w-full py-4 rounded-2xl bg-[#9E6B3E] hover:bg-[#875830] text-white font-bold text-sm sm:text-base shadow-md transition-all">
+          Confirmar Pedido por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN FLOTANTE -->
+  <div id="toast" class="fixed bottom-6 left-6 z-50 hidden bg-[#9E6B3E] text-white px-5 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-bold"></div>
+
+  <script>
+    const brandLogo = "data:image/png;base64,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";
+
+    document.getElementById('nav-logo').src = brandLogo;
+    document.getElementById('hero-logo-badge').src = brandLogo;
+    document.getElementById('footer-logo').src = brandLogo;
+
+    const medalleroTemplate = {
+      "name": "Medallero \"Montañas Paisajismo Surrealista\"",
+      "badge": "Semi-Pintado",
+      "wood": "Madera Nogal y Café",
+      "price": 100000,
+      "specs": [
+        "📐 <strong>Medidas:</strong> Largo 50 cm x Alto 20 cm aprox.",
+        "🔩 <strong>Soporte:</strong> Soportes en tornillos sobre base rústica.",
+        "🏅 <strong>Capacidad:</strong> Aproximada de medallas +80 unidades.",
+        "🪵 <strong>Madera:</strong> Madera Nogal y Café.",
+        "✨ <strong>Diseño:</strong> Montañas pintadas con paisajismo surrealista semi-pintado para apreciar también su madera natural."
+      ]
+    };
+
+    let cart = [];
+
+    function formatPrice(n) {
+      return '$' + n.toLocaleString('es-CO') + ' COP';
+    }
+
+        // Estado de navegación del carrusel por prefijo y id
+    const productCarouselState = {};
+
+    function updateCarouselUI(prefix, productId, newIdx) {
+      const p = products.find(x => x.id === productId);
+      if (!p || !p.images) return;
+
+      const total = p.images.length;
+      let idx = (newIdx + total) % total;
+      productCarouselState[`${prefix}-${productId}`] = idx;
+
+      const imgEl = document.getElementById(`${prefix}-img-${productId}`);
+      if (imgEl) {
+        imgEl.style.opacity = '0.3';
+        setTimeout(() => {
+          imgEl.src = p.images[idx];
+          imgEl.style.opacity = '1';
+        }, 110);
+      }
+
+      const badgeEl = document.getElementById(`${prefix}-counter-${productId}`);
+      if (badgeEl) {
+        badgeEl.innerHTML = `<span>${idx + 1}</span>/<span>${total}</span>`;
+      }
+
+      const dotsContainer = document.getElementById(`${prefix}-dots-${productId}`);
+      if (dotsContainer) {
+        const dots = dotsContainer.children;
+        for (let i = 0; i < dots.length; i++) {
+          if (i === idx) {
+            dots[i].className = 'cursor-pointer transition-all duration-200 w-4 h-1.5 bg-[#C89D70] rounded-full shadow-xs';
+          } else {
+            dots[i].className = 'cursor-pointer transition-all duration-200 w-1.5 h-1.5 bg-white/60 hover:bg-white rounded-full';
+          }
+        }
+      }
+    }
+
+    function nextProductImage(prefix, productId, e) {
+      if (e) e.stopPropagation();
+      const current = productCarouselState[`${prefix}-${productId}`] || 0;
+      updateCarouselUI(prefix, productId, current + 1);
+    }
+
+    function prevProductImage(prefix, productId, e) {
+      if (e) e.stopPropagation();
+      const current = productCarouselState[`${prefix}-${productId}`] || 0;
+      updateCarouselUI(prefix, productId, current - 1);
+    }
+
+    function setProductImage(prefix, productId, targetIdx, e) {
+      if (e) e.stopPropagation();
+      updateCarouselUI(prefix, productId, targetIdx);
+    }
+
+    
+    // ==========================================
+    // VISOR DE IMAGEN AMPLIADA (DOBLE CLIC / DOBLE TOQUE)
+    // ==========================================
+    let currentLightboxProduct = null;
+    let currentLightboxPrefix = 'cat';
+    let currentLightboxIdx = 0;
+    let lastTapTime = 0;
+
+
+
+    
+    
+    // Carrusel para Silvia Cauca Trail (2 fotos)
+    const silviaImages = ['historia_4_puente.jpg', 'historia_5_cumbre.jpg'];
+    let silviaIdx = 0;
+
+    function updateSilviaCarouselUI() {
+      const imgEl = document.getElementById('silvia-carousel-img');
+      const counterEl = document.getElementById('silvia-carousel-counter');
+      const dot0 = document.getElementById('silvia-dot-0');
+      const dot1 = document.getElementById('silvia-dot-1');
+      if (imgEl) imgEl.src = silviaImages[silviaIdx];
+      if (counterEl) counterEl.textContent = `${silviaIdx + 1}/2 📸`;
+      if (dot0 && dot1) {
+        dot0.className = silviaIdx === 0
+          ? 'cursor-pointer transition-all duration-200 w-3.5 h-1.5 bg-white rounded-full'
+          : 'cursor-pointer transition-all duration-200 w-1.5 h-1.5 bg-white/60 hover:bg-white rounded-full';
+        dot1.className = silviaIdx === 1
+          ? 'cursor-pointer transition-all duration-200 w-3.5 h-1.5 bg-white rounded-full'
+          : 'cursor-pointer transition-all duration-200 w-1.5 h-1.5 bg-white/60 hover:bg-white rounded-full';
+      }
+    }
+
+    function changeSilviaSlide(delta, e) {
+      if (e) e.stopPropagation();
+      silviaIdx = (silviaIdx + delta + silviaImages.length) % silviaImages.length;
+      updateSilviaCarouselUI();
+    }
+
+    function setSilviaSlide(idx, e) {
+      if (e) e.stopPropagation();
+      silviaIdx = idx;
+      updateSilviaCarouselUI();
+    }
+
+    function handleSilviaTap(event) {
+      const now = new Date().getTime();
+      const timeSince = now - lastTapTime;
+      if (timeSince < 320 && timeSince > 0) {
+        if (event) event.preventDefault();
+        openSilviaLightbox(event);
+        lastTapTime = 0;
+      } else {
+        lastTapTime = now;
+      }
+    }
+
+    function openSilviaLightbox(e) {
+      if (e) e.stopPropagation();
+      // Usamos un objeto virtual compatible con el visor Lightbox para permitir pasar entre las 2 fotos en grande
+      currentLightboxProduct = {
+        id: 'silvia',
+        name: 'Silvia Trail Ancestral — Cauca (Dorsal #1305)',
+        wood: 'Mayo 2022 · 10K Trail (13K Reales)',
+        price: 0,
+        images: silviaImages
+      };
+      currentLightboxIdx = silviaIdx;
+
+      const imgEl = document.getElementById('lightbox-img');
+      const titleEl = document.getElementById('lightbox-title');
+      const subEl = document.getElementById('lightbox-subtitle');
+      const prevBtn = document.getElementById('lightbox-prev-btn');
+      const nextBtn = document.getElementById('lightbox-next-btn');
+      const counterEl = document.getElementById('lightbox-counter');
+
+      if (imgEl) imgEl.src = silviaImages[currentLightboxIdx];
+      if (titleEl) titleEl.textContent = currentLightboxProduct.name;
+      if (subEl) subEl.textContent = 'Mayo 2022 · 10K Trail (13K Reales) · 2.500–3.000 m.s.n.m. · 6.° Puesto General';
+      if (prevBtn) prevBtn.classList.remove('hidden');
+      if (nextBtn) nextBtn.classList.remove('hidden');
+      if (counterEl) {
+        counterEl.classList.remove('hidden');
+        counterEl.textContent = `${currentLightboxIdx + 1} / 2 📸`;
+      }
+
+      const modal = document.getElementById('image-lightbox-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function handleCustomTap(imgSrc, title, subtitle, event) {
+      const now = new Date().getTime();
+      const timeSince = now - lastTapTime;
+      if (timeSince < 320 && timeSince > 0) {
+        if (event) event.preventDefault();
+        openCustomLightbox(imgSrc, title, subtitle, event);
+        lastTapTime = 0;
+      } else {
+        lastTapTime = now;
+      }
+    }
+
+    function openCustomLightbox(imgSrc, title, subtitle, e) {
+      if (e) e.stopPropagation();
+      currentLightboxProduct = null;
+      const imgEl = document.getElementById('lightbox-img');
+      const titleEl = document.getElementById('lightbox-title');
+      const subEl = document.getElementById('lightbox-subtitle');
+      const prevBtn = document.getElementById('lightbox-prev-btn');
+      const nextBtn = document.getElementById('lightbox-next-btn');
+      const counterEl = document.getElementById('lightbox-counter');
+
+      if (imgEl) imgEl.src = imgSrc;
+      if (titleEl) titleEl.textContent = title || 'KORTEZA — Nuestra Historia';
+      if (subEl) subEl.textContent = subtitle || 'Donde cada logro brilla';
+      if (prevBtn) prevBtn.classList.add('hidden');
+      if (nextBtn) nextBtn.classList.add('hidden');
+      if (counterEl) counterEl.classList.add('hidden');
+
+      const modal = document.getElementById('image-lightbox-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function openImageLightbox(prefix, productId, e) {
+      if (e) e.stopPropagation();
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+
+      currentLightboxProduct = prod;
+      currentLightboxPrefix = prefix;
+      const stateKey = `${prefix}-${productId}`;
+      currentLightboxIdx = productCarouselState[stateKey] || 0;
+
+      updateLightboxView();
+
+      const modal = document.getElementById('image-lightbox-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function updateLightboxView() {
+      if (!currentLightboxProduct) return;
+      const imgs = (currentLightboxProduct.images && currentLightboxProduct.images.length > 0)
+        ? currentLightboxProduct.images
+        : [currentLightboxProduct.image];
+
+      const total = imgs.length;
+      currentLightboxIdx = ((currentLightboxIdx % total) + total) % total;
+
+      const imgEl = document.getElementById('lightbox-img');
+      const titleEl = document.getElementById('lightbox-title');
+      const subEl = document.getElementById('lightbox-subtitle');
+      const prevBtn = document.getElementById('lightbox-prev-btn');
+      const nextBtn = document.getElementById('lightbox-next-btn');
+      const counterEl = document.getElementById('lightbox-counter');
+
+      if (imgEl) imgEl.src = imgs[currentLightboxIdx];
+      if (titleEl) titleEl.textContent = currentLightboxProduct.name;
+      if (subEl) subEl.textContent = currentLightboxProduct.price ? `${currentLightboxProduct.wood} — ${formatPrice(currentLightboxProduct.price)}` : `${currentLightboxProduct.wood} · 2.500–3.000 m.s.n.m. · 6.° Puesto General`;
+
+      if (total > 1) {
+        if (prevBtn) prevBtn.classList.remove('hidden');
+        if (nextBtn) nextBtn.classList.remove('hidden');
+        if (counterEl) {
+          counterEl.classList.remove('hidden');
+          counterEl.textContent = `${currentLightboxIdx + 1} / ${total} 📸`;
+        }
+      } else {
+        if (prevBtn) prevBtn.classList.add('hidden');
+        if (nextBtn) nextBtn.classList.add('hidden');
+        if (counterEl) counterEl.classList.add('hidden');
+      }
+    }
+
+    function changeLightboxImage(delta, e) {
+      if (e) e.stopPropagation();
+      if (!currentLightboxProduct) return;
+      currentLightboxIdx += delta;
+      updateLightboxView();
+      // Sincronizar también la tarjeta de atrás
+      updateCarouselUI(currentLightboxPrefix, currentLightboxProduct.id, currentLightboxIdx);
+    }
+
+    function closeImageLightbox(e) {
+      const modal = document.getElementById('image-lightbox-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        if (!isMenuOpen) {
+          document.body.style.overflow = '';
+        }
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      const modal = document.getElementById('image-lightbox-modal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeImageLightbox();
+      if (e.key === 'ArrowRight') changeLightboxImage(1);
+      if (e.key === 'ArrowLeft') changeLightboxImage(-1);
+    });
+
+    function cardProductName(product) {
+      if (product.dbId === 1 && product.name === 'Medallero Montañas nevadas con paisajismo, personalizado con nombre y silueta de corredora') {
+        return 'Medallero personalizado Mariana';
+      }
+      if (product.name.length <= 68) return product.name;
+      return product.name.slice(0, 66).replace(/\s+\S*$/, '') + '…';
+    }
+
+    function createCardHTML(p, prefix = 'cat') {
+      const specId = `${prefix}-spec-${p.id}`;
+      const hasCarousel = p.images && p.images.length > 1;
+
+      return `
+        <article id="product-card-${p.id}" class="bg-white rounded-3xl overflow-hidden border border-[#EAE0D0] card-shadow transition-all flex flex-col justify-between group">
+          <div>
+            <!-- CONTENEDOR DE IMAGEN / CARRUSEL TIPO INSTAGRAM -->
+            <div class="relative aspect-[4/3] bg-[#FCFAF6] overflow-hidden border-b border-[#F4ECE1] select-none">
+              
+              <button type="button" onclick="openImageLightbox('${prefix}', ${escapeHTML(JSON.stringify(p.id))}, event)" aria-label="Ampliar foto de ${escapeHTML(p.name)}" class="absolute inset-0 block w-full cursor-zoom-in">
+                <img id="${prefix}-img-${p.id}" src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy" decoding="async" class="w-full h-full object-contain" />
+                <span class="absolute bottom-2.5 right-2.5 bg-black/65 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">Ampliar</span>
+              </button>
+
+              <!-- BADGE CATEGORÍA (SUPERIOR IZQUIERDA) -->
+              <span class="absolute top-3.5 left-3.5 bg-white/95 text-[#9E6B3E] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-2xs z-10">
+                ${escapeHTML(p.badge)}
+              </span>
+
+              ${hasCarousel ? `
+                <!-- CONTADOR ESTILO INSTAGRAM (SUPERIOR DERECHA) -->
+                <div id="${prefix}-counter-${p.id}" class="absolute top-3.5 right-3.5 bg-black/60 backdrop-blur-xs text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-xs z-10 pointer-events-none">
+                  <span>1</span>/<span>${p.images.length}</span> 📸
+                </div>
+
+                <!-- FLECHA ANTERIOR (<) -->
+                <button onclick="prevProductImage('${prefix}', ${escapeHTML(JSON.stringify(p.id))}, event)" aria-label="Foto anterior" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#523A24] border border-[#DFCBB2] shadow-md flex items-center justify-center font-bold text-sm transition-all hover:scale-110 active:scale-95 z-20 focus:outline-none">
+                  ❮
+                </button>
+
+                <!-- FLECHA SIGUIENTE (>) -->
+                <button onclick="nextProductImage('${prefix}', ${escapeHTML(JSON.stringify(p.id))}, event)" aria-label="Siguiente foto" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#523A24] border border-[#DFCBB2] shadow-md flex items-center justify-center font-bold text-sm transition-all hover:scale-110 active:scale-95 z-20 focus:outline-none">
+                  ❯
+                </button>
+
+                <!-- PUNTOS INDICADORES ESTILO INSTAGRAM (INFERIOR CENTRO) -->
+                <div id="${prefix}-dots-${p.id}" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-20 px-2.5 py-1 bg-black/40 backdrop-blur-xs rounded-full">
+                  ${p.images.map((_, idx) => `
+                    <span onclick="setProductImage('${prefix}', ${escapeHTML(JSON.stringify(p.id))}, ${idx}, event)" class="cursor-pointer transition-all duration-200 ${idx === 0 ? 'w-4 h-1.5 bg-[#C89D70] rounded-full shadow-xs' : 'w-1.5 h-1.5 bg-white/60 hover:bg-white rounded-full'}"></span>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+            </div>
+
+            <!-- CONTENIDO DE LA TARJETA -->
+            <div class="p-6">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#7C6047]">${escapeHTML(p.wood)}</span>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-[#523A24] mt-1">${escapeHTML(cardProductName(p))}</h3>
+              <p class="font-display text-xl font-extrabold text-[#523A24] mt-2">${formatPrice(p.price)}</p>
+              
+              <div class="mt-3">
+                <button onclick="toggleProductSpec('${specId}')" class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#F4ECE1] hover:bg-[#EAE0D0] text-[#523A24] text-xs sm:text-sm font-bold transition-colors border border-[#DFCBB2]">
+                  <span>📋 Descripción</span>
+                  <span id="${specId}-icon" class="text-[#9E6B3E] font-extrabold">▼</span>
+                </button>
+                <div id="${specId}" class="hidden mt-2.5 p-4 rounded-2xl bg-[#FCFAF6] border border-[#EAE0D0] text-xs sm:text-sm text-[#523A24] space-y-1.5">
+                  ${cardProductName(p) !== p.name ? `<p class="font-bold">${escapeHTML(p.name)}</p>` : ''}
+                  ${p.specs.map(s => `<p>${s}</p>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pt-3 border-t border-[#F4ECE1] text-xs text-[#6B4F35] space-y-1">
+            <p>Elaboración: 3 a 5 días hábiles según personalización.</p>
+            <p>Envíos a toda Colombia. Cotiza el envío con tu ciudad.</p>
+            <p>Pagos: Nequi, Daviplata, Bancolombia o PSE.</p>
+          </div>
+          <div class="px-6 pb-6 pt-3 flex flex-wrap items-center gap-2.5">
+            <button onclick="requestProductOnWhatsApp(${escapeHTML(JSON.stringify(p.id))})" class="flex-1 py-3 px-4 rounded-2xl bg-[#9E6B3E] hover:bg-[#875830] text-white text-xs sm:text-sm font-bold transition-colors shadow-xs">
+              Pedir por WhatsApp
+            </button>
+            <button onclick="addToCart(${escapeHTML(JSON.stringify(p.id))})" class="px-4 py-3 rounded-2xl bg-[#F4ECE1] hover:bg-[#EAE0D0] text-[#523A24] text-xs sm:text-sm font-bold transition-colors border border-[#DFCBB2]">
+              + Carrito
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+
+    function renderAllScreens() {
+      const medallerosList = products.filter(p => p.category === 'medalleros');
+      document.getElementById('home-medalleros-preview').innerHTML = medallerosList
+        .map(p => createCardHTML(p, 'home')).join('');
+
+      document.getElementById('grid-medalleros').innerHTML = medallerosList
+        .map(p => createCardHTML(p, 'med')).join('');
+
+      document.getElementById('grid-tablas').innerHTML = products
+        .filter(p => p.category === 'tablas')
+        .map(p => createCardHTML(p, 'tab')).join('');
+
+      document.getElementById('grid-mobiliario').innerHTML = products
+        .filter(p => p.category === 'mobiliario')
+        .map(p => createCardHTML(p, 'mob')).join('');
+    }
+
+            function switchScreen(screenName) {
+      ['inicio', 'medalleros', 'tablas', 'mobiliario', 'nosotros', 'admin'].forEach(s => {
+        const scEl = document.getElementById('screen-' + s);
+        if (scEl) scEl.classList.add('hidden');
+        
+        const btn = document.getElementById('nav-btn-' + s);
+        if (btn) {
+          btn.className = 'nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-[#523A24] hover:bg-white/70 transition-all';
+        }
+        const btnMob = document.getElementById('nav-btn-' + s + '-mob');
+        if (btnMob) {
+          btnMob.className = 'nav-tab flex-1 px-2 py-1.5 rounded-lg text-xs font-bold text-[#523A24] text-center';
+        }
+      });
+
+      const catNav = document.getElementById('header-category-nav');
+      const catNavMob = document.getElementById('mobile-category-nav');
+
+      if (screenName === 'inicio' || screenName === 'admin') {
+        if (catNav) catNav.classList.add('md:hidden');
+        if (catNavMob) catNavMob.classList.add('hidden');
+      } else {
+        if (catNav) catNav.classList.remove('md:hidden');
+        if (catNavMob) catNavMob.classList.remove('hidden');
+      }
+
+      const activeScr = document.getElementById('screen-' + screenName);
+      if (activeScr) activeScr.classList.remove('hidden');
+
+      const activeBtn = document.getElementById('nav-btn-' + screenName);
+      if (activeBtn) {
+        activeBtn.className = 'nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#9E6B3E] text-white shadow-xs transition-all';
+      }
+      const activeBtnMob = document.getElementById('nav-btn-' + screenName + '-mob');
+      if (activeBtnMob) {
+        activeBtnMob.className = 'nav-tab flex-1 px-2 py-1.5 rounded-lg text-xs font-bold bg-[#9E6B3E] text-white shadow-xs transition-all';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+
+
+    function toggleProductSpec(specId) {
+      const el = document.getElementById(specId);
+      const icon = document.getElementById(specId + '-icon');
+      if (!el) return;
+      el.classList.toggle('hidden');
+      if (icon) {
+        icon.textContent = el.classList.contains('hidden') ? '▾' : '▴';
+      }
+    }
+
+    function addToCart(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      const item = cart.find(i => i.id === id);
+      if (item) item.qty++;
+      else cart.push({ ...prod, qty: 1 });
+      updateCartUI();
+      showToast(`"${prod.name}" agregado al carrito`);
+    }
+
+    function requestProductOnWhatsApp(id) {
+      const product = products.find(item => item.id === id);
+      if (!product) return;
+      const link = 'https://korteza.netlify.app/?p=' + encodeURIComponent(product.id);
+      const lines = [
+        'Hola, KORTEZA. Quiero pedir este producto:',
+        product.name,
+        formatPrice(product.price),
+        link,
+        '',
+        'Ciudad de entrega: ',
+        'Nombre o frase para grabar (si aplica): ',
+        '¿Me confirman disponibilidad y costo de envío?'
+      ];
+      window.open('https://wa.me/573010912880?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener,noreferrer');
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+    }
+
+    function toggleCart() {
+      document.getElementById('cart-drawer').classList.toggle('hidden');
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((acc, i) => acc + i.qty, 0);
+      const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      document.getElementById('cart-badge').textContent = count;
+      document.getElementById('cart-total').textContent = formatPrice(total);
+
+      const container = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-center text-sm text-[#7C6047] py-12">Tu carrito está vacío. Selecciona una pieza del catálogo.</p>`;
+        return;
+      }
+      container.innerHTML = cart.map(i => `
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border border-[#EAE0D0]">
+          <img src="${i.image}" class="w-14 h-14 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h4 class="font-display text-sm font-bold text-[#523A24] truncate">${i.name}</h4>
+            <p class="text-xs font-semibold text-[#9E6B3E]">${formatPrice(i.price)} × ${i.qty}</p>
+          </div>
+          <button onclick="removeFromCart(${i.id})" class="text-xs font-bold text-[#7C6047] hover:text-red-600 p-1">Quitar</button>
+        </div>
+      `).join('');
+    }
+
+            function checkoutOrder() {
+      if (cart.length === 0) {
+        showToast('Selecciona primero una pieza del catálogo');
+        return;
+      }
+      const engraving = document.getElementById('cart-engraving').value.trim();
+      const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+
+      // Desglose con enlace directo a la página dedicada con Open Graph (Foto grande en WhatsApp)
+      const itemsText = cart.map((i, index) => {
+        const ogProductUrl = i.id <= 17 ? `https://korteza.netlify.app/p/${i.id}.html` : `https://korteza.netlify.app/?p=${i.id}`;
+        const cleanSpecs = i.specs ? i.specs.slice(0, 3).map(s => '   • ' + s.replace(/<[^>]*>/g, '')).join('%0A') : '';
+        return `*${index + 1}. ${encodeURIComponent(i.name)}*%0A   - Cantidad: ${i.qty}%0A   - Madera: ${encodeURIComponent(i.wood)}%0A${cleanSpecs}%0A   - Subtotal: ${encodeURIComponent(formatPrice(i.price * i.qty))}%0A   📸 *Ver foto y detalle aquí:* ${ogProductUrl}`;
+      }).join('%0A%0A');
+
+      const noteText = engraving ? `%0A%0A✍️ *Nota de Personalización:*%0A"${encodeURIComponent(engraving)}"` : '';
+
+      const message = `Hola *KORTEZA* 👋, quiero realizar este pedido:%0A%0A${itemsText}${noteText}%0A%0A━━━━━━━━━━━━━━%0A💰 *Total a Pagar:* ${encodeURIComponent(formatPrice(total))}%0A━━━━━━━━━━━━━━%0A%0A¿Me confirman disponibilidad y tiempos de entrega?`;
+
+      const url = `https://wa.me/573010912880?text=${message}`;
+      window.open(url, '_blank');
+      toggleCart();
+    }
+
+    // ENVÍO DE SUGERENCIAS SILENCIOSO
+        // ENVÍO DE SUGERENCIAS AL WHATSAPP
+    function submitSuggestion(e) {
+      e.preventDefault();
+      const name = document.getElementById('sugg-name').value.trim() || 'Cliente Anónimo';
+      const text = document.getElementById('sugg-text').value.trim();
+      if (!text) return;
+
+      const btn = document.getElementById('sugg-submit-btn');
+      const successMsg = document.getElementById('sugg-success-msg');
+      btn.disabled = true;
+      btn.innerHTML = '<span>Enviando sugerencia...</span>';
+
+      const fechaActual = new Date().toLocaleString('es-CO');
+
+      // 1. Envío directo y silencioso al correo oficial de KORTEZA (yangligomezuribe0@gmail.com)
+      fetch('https://formsubmit.co/ajax/yangligomezuribe0@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: `📬 Nueva Sugerencia KORTEZA de: ${name}`,
+          _template: 'table',
+          _captcha: 'false',
+          Cliente: name,
+          Sugerencia: text,
+          Fecha: fechaActual,
+          Tienda: 'KORTEZA — Donde cada logro brilla'
+        })
+      }).catch(() => {});
+
+      // 2. Respaldo automático en Netlify Forms (cuando está desplegado en Netlify)
+      try {
+        const formData = new URLSearchParams();
+        formData.append('form-name', 'sugerencias-korteza');
+        formData.append('nombre', name);
+        formData.append('sugerencia', text);
+        formData.append('fecha', fechaActual);
+
+        fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: formData.toString()
+        }).catch(() => {});
+      } catch (err) {}
+
+      // 3. Mostrar agradecimiento inmediato en pantalla (sin abrir WhatsApp ni pestañas externas)
+      setTimeout(() => {
+        document.getElementById('sugg-name').value = '';
+        document.getElementById('sugg-text').value = '';
+        btn.classList.add('hidden');
+        successMsg.classList.remove('hidden');
+        showToast('✨ ¡Sugerencia enviada con éxito!');
+
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.innerHTML = '<span>Enviar otra sugerencia</span> <span>✨</span>';
+          btn.classList.remove('hidden');
+          successMsg.classList.add('hidden');
+        }, 6500);
+      }, 450);
+    }
+
+
+    // ==========================================
+    // CAPA DE SEGURIDAD Y PROTECCION DE IMAGENES
+    // ==========================================
+    // 1. Bloquear menu contextual de clic derecho en imagenes y catalogo
+    document.addEventListener('contextmenu', function (e) {
+      // Permitir clic derecho unicamente dentro de campos de texto (para pegar/copiar notas)
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') {
+        return true;
+      }
+      e.preventDefault();
+      showToast('🔒 Contenido protegido por KORTEZA ©');
+      return false;
+    });
+
+    // 2. Bloquear atajos de guardado o inspeccion comunes (Ctrl+S, Ctrl+U)
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S' || e.key === 'u' || e.key === 'U')) {
+        e.preventDefault();
+        return false;
+      }
+    });
+
+    // 3. Prevenir arrastrar imagenes fuera de la ventana
+    document.addEventListener('dragstart', function (e) {
+      if (e.target.tagName === 'IMG') {
+        e.preventDefault();
+        return false;
+      }
+    });
+
+  
+
+    // ==========================================
+    // MENÚ LATERAL DRAWER & MODALES DE INFORMACIÓN
+    // ==========================================
+    let isMenuOpen = false;
+
+    function toggleMenuDrawer() {
+      isMenuOpen = !isMenuOpen;
+      const drawer = document.getElementById('menu-drawer');
+      const backdrop = document.getElementById('menu-backdrop');
+      if (!drawer || !backdrop) return;
+
+      if (isMenuOpen) {
+        drawer.classList.remove('-translate-x-full');
+        backdrop.classList.remove('opacity-0', 'pointer-events-none');
+        backdrop.classList.add('opacity-100');
+        document.body.style.overflow = 'hidden';
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('opacity-0', 'pointer-events-none');
+        backdrop.classList.remove('opacity-100');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function switchScreenFromMenu(screenName) {
+      toggleMenuDrawer();
+      switchScreen(screenName);
+    }
+
+    const menuModalContents = {
+      help: {
+        title: "💡 Guía de Orientación al Cliente",
+        body: `
+          <div class="space-y-4">
+            <div class="p-3.5 bg-[#FAF6F0] rounded-2xl border border-[#DFCBB2] space-y-2">
+              <h4 class="font-display font-extrabold text-sm text-[#523A24] flex items-center gap-2">
+                <span>🧭</span> 1. ¿Cómo orientarte y por qué hay 3 secciones?
+              </h4>
+              <p class="text-xs text-[#6B4F35] leading-relaxed">
+                En <strong>KORTEZA</strong> concebimos la madera para momentos diferentes:
+              </p>
+              <ul class="text-xs text-[#523A24] space-y-1.5 pl-2">
+                <li>• 🏅 <strong>Medalleros:</strong> Línea deportiva insignia para colgar más de 80 medallas de running, ciclismo o trail.</li>
+                <li>• 🪵 <strong>Tablas de Picar:</strong> Ebanistería culinaria curada con vetas vivas para asados y presentación gourmet.</li>
+                <li>• 🪑 <strong>Sillas y Mesas:</strong> Mobiliario escultórico y exclusivo para espacios de autor.</li>
+              </ul>
+              <p class="text-[11px] text-[#9E6B3E] font-semibold italic">
+                * Puedes pasar libremente de una categoría a otra desde los botones sin que se borre lo que lleves en tu carrito.
+              </p>
+            </div>
+
+            <div class="p-3.5 bg-[#FAF6F0] rounded-2xl border border-[#DFCBB2] space-y-2">
+              <h4 class="font-display font-extrabold text-sm text-[#523A24] flex items-center gap-2">
+                <span>🛒</span> 2. ¿Cómo hacer tu pedido en 3 simples pasos?
+              </h4>
+              <div class="space-y-2 text-xs text-[#523A24]">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-[#9E6B3E] text-white text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
+                  <p><strong>Elige tu pieza:</strong> Entra al catálogo, revisa las medidas y fotos reales, y presiona <em>"Añadir al Carrito"</em>.</p>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-[#9E6B3E] text-white text-[11px] font-bold flex items-center justify-center shrink-0">2</span>
+                  <p><strong>Personaliza (opcional):</strong> Abre el carrito en la esquina superior derecha y escribe en la nota si deseas grabado de nombre o fecha.</p>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-[#9E6B3E] text-white text-[11px] font-bold flex items-center justify-center shrink-0">3</span>
+                  <p><strong>Completa por WhatsApp:</strong> Presiona el botón verde de compra. Se abrirá WhatsApp con el pedido y total redactados listos para enviar.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3.5 bg-[#FAF6F0] rounded-2xl border border-[#DFCBB2] space-y-2">
+              <h4 class="font-display font-extrabold text-sm text-[#523A24] flex items-center gap-2">
+                <span>💬</span> 3. ¿Cómo hablar directamente con nosotros?
+              </h4>
+              <p class="text-xs text-[#6B4F35] leading-relaxed">
+                Atención directa y personalizada a través de nuestros canales oficiales:
+              </p>
+              <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                <a href="https://wa.me/573010912880" target="_blank" class="flex-1 py-2.5 px-3 bg-[#25D366] hover:bg-[#20ba59] text-white rounded-xl text-xs font-bold text-center flex items-center justify-center gap-2 transition-colors">
+                  <span>WhatsApp: 301 091 2880</span>
+                </a>
+                <a href="https://instagram.com/korteza_pro" target="_blank" class="flex-1 py-2.5 px-3 bg-[#523A24] hover:bg-[#3d2a1a] text-white rounded-xl text-xs font-bold text-center flex items-center justify-center gap-2 transition-colors">
+                  <span>Instagram: @korteza_pro</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      about: {
+        title: "✨ ¿Quiénes Somos?",
+        body: `
+          <div class="space-y-3 text-xs sm:text-sm text-[#6B4F35] leading-relaxed">
+            <p>
+              En <strong>KORTEZA</strong> concebimos la madera como un material vivo con historia propia. Nacimos de la ebanistería tradicional combinada con el amor por el deporte y el esfuerzo físico.
+            </p>
+            <div class="p-3 bg-[#FAF6F0] rounded-xl border border-[#DFCBB2] space-y-1.5 text-xs text-[#523A24]">
+              <p>🪵 <strong>Maderas seleccionadas:</strong> Urapán, Nogal, Samán y Cedro de fuentes responsables.</p>
+              <p>👐 <strong>100% Hecho a Mano:</strong> Corte, lijado y acabado al aceite y cera natural.</p>
+              <p>🏅 <strong>Lema:</strong> <em>Donde cada logro brilla</em>.</p>
+            </div>
+          </div>
+        `
+      },
+      custom: {
+        title: "📐 Grabados Láser & Medidas",
+        body: `
+          <div class="space-y-3 text-xs sm:text-sm text-[#6B4F35] leading-relaxed">
+            <p>
+              Hacemos que cada pieza sea única para el atleta o el hogar:
+            </p>
+            <div class="p-3 bg-[#FAF6F0] rounded-xl border border-[#DFCBB2] space-y-1.5 text-xs text-[#523A24]">
+              <p>⚡ <strong>Personalización:</strong> Grabamos tu nombre, mejores marcas personales (PR), maratones o frases inspiradoras.</p>
+              <p>🔩 <strong>Soportes:</strong> Disponibles en barra corrida de aluminio anodizado o tornillos de fijación independiente.</p>
+              <p>🏅 <strong>Capacidad:</strong> Estructura maciza preparada para más de 80 medallas.</p>
+            </div>
+          </div>
+        `
+      },
+      shipping: {
+        title: "📦 Envíos y Medios de Pago",
+        body: `
+          <div class="space-y-3 text-xs sm:text-sm text-[#6B4F35] leading-relaxed">
+            <p>
+              Enviamos protegido cada producto para asegurar que la madera llegue impecable:
+            </p>
+            <div class="p-3 bg-[#FAF6F0] rounded-xl border border-[#DFCBB2] space-y-1.5 text-xs text-[#523A24]">
+              <p>🇨🇴 <strong>Cobertura Nacional:</strong> Despachos a toda Colombia con transportadoras aliadas (Interrapidísimo, Servientrega).</p>
+              <p>💳 <strong>Pagos Fáciles:</strong> Nequi, Daviplata, transferencia Bancolombia o PSE.</p>
+              <p>⏱️ <strong>Tiempo de Elaboración:</strong> 3 a 5 días hábiles según personalización.</p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function openMenuModal(key) {
+      const data = menuModalContents[key];
+      if (!data) return;
+      const contentEl = document.getElementById('menu-modal-content');
+      if (contentEl) {
+        contentEl.innerHTML = `
+          <h3 class="font-display font-extrabold text-xl text-[#523A24]">${data.title}</h3>
+          <div class="pt-2">${data.body}</div>
+        `;
+      }
+      const modal = document.getElementById('menu-info-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeMenuModal() {
+      const modal = document.getElementById('menu-info-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    function handleDeepLinkProduct() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const pId = urlParams.get('p');
+      if (!pId) return;
+      const prod = products.find(p => String(p.id) === pId);
+      if (!prod) return;
+      
+      switchScreen(prod.category);
+      
+      setTimeout(() => {
+        const el = document.getElementById('product-card-' + pId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('ring-4', 'ring-[#9E6B3E]', 'shadow-2xl');
+          setTimeout(() => {
+            el.classList.remove('ring-4', 'ring-[#9E6B3E]', 'shadow-2xl');
+          }, 3500);
+        }
+      }, 350);
+    }
+
+
+    // ==========================================
+    // CONEXIÓN EN LA NUBE (SUPABASE) Y ESTUDIO PRIVADO KORTEZA
+    // ==========================================
+    const KORTEZA_SUPABASE_URL = 'https://cjhjtkulkhpsyyszuwen.supabase.co';
+    const KORTEZA_SUPABASE_ANON_KEY = 'sb_publishable_pMkz4Z8Jxgh-b9_qbeFTAQ_n9d8D0fY';
+    const KORTEZA_STORAGE_BUCKET = 'korteza-media';
+    const KORTEZA_ADMIN_EMAIL = "yangligomezuribe0@gmail.com";
+
+    let sbClient = null;
+    if (typeof supabase !== 'undefined' && KORTEZA_SUPABASE_URL && KORTEZA_SUPABASE_ANON_KEY) {
+      try {
+        sbClient = supabase.createClient(KORTEZA_SUPABASE_URL, KORTEZA_SUPABASE_ANON_KEY);
+      } catch (e) {
+        console.warn('No se pudo inicializar Supabase:', e);
+      }
+    }
+
+    const products = [];
+    let dynamicProducts = [];
+    let dynamicStories = [];
+    const dynamicStoryCarouselState = {};
+
+    let selectedProductFiles = [];
+    let editingProductId = null;
+    let selectedStoryFiles = [];
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function checkAdminRouteAndAuth() {
+      const notice = document.getElementById('admin-setup-notice');
+      if (notice) {
+        if (!sbClient) notice.classList.remove('hidden');
+        else notice.classList.add('hidden');
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('estudio') || params.has('admin')) {
+        switchScreen('admin');
+      }
+
+      if (sbClient) {
+        sbClient.auth.getSession().then(({ data }) => {
+          updateAdminSessionUI(data && data.session ? data.session : null);
+        }).catch(() => {});
+
+        sbClient.auth.onAuthStateChange((_event, session) => {
+          updateAdminSessionUI(session);
+        });
+      }
+    }
+
+    function isKortezaAdmin(session) {
+      return session?.user?.email === KORTEZA_ADMIN_EMAIL;
+    }
+
+    function updateAdminSessionUI(session) {
+      const loginBox = document.getElementById('admin-login-box');
+      const dashBox = document.getElementById('admin-dashboard-box');
+      const logoutBtn = document.getElementById('admin-logout-btn');
+      const floatBtn = document.getElementById('admin-floating-return');
+
+      if (isKortezaAdmin(session)) {
+        if (loginBox) loginBox.classList.add('hidden');
+        if (dashBox) dashBox.classList.remove('hidden');
+        if (logoutBtn) logoutBtn.classList.remove('hidden');
+        if (floatBtn) floatBtn.classList.remove('hidden');
+        renderAdminManageLists();
+      } else {
+        if (loginBox) loginBox.classList.remove('hidden');
+        if (dashBox) dashBox.classList.add('hidden');
+        if (logoutBtn) logoutBtn.classList.add('hidden');
+        if (floatBtn) floatBtn.classList.add('hidden');
+      }
+    }
+
+    async function adminSignIn(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('admin-login-error');
+      const btn = document.getElementById('admin-login-btn');
+      if (errEl) errEl.classList.add('hidden');
+
+      if (!sbClient) {
+        if (errEl) {
+          errEl.textContent = 'Primero debes pegar tus llaves de Supabase (URL y Anon Key) en el archivo de la página.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const email = document.getElementById('admin-email').value.trim();
+      const password = document.getElementById('admin-password').value;
+
+      btn.disabled = true;
+      btn.textContent = 'Verificando credenciales...';
+
+      const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+
+      btn.disabled = false;
+      btn.textContent = 'Entrar al Estudio KORTEZA →';
+
+      if (error || !isKortezaAdmin(data?.session)) {
+        if (data?.session) await sbClient.auth.signOut();
+        if (errEl) {
+          errEl.textContent = 'Correo o contraseña incorrectos, o cuenta no autorizada.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      updateAdminSessionUI(data.session);
+      showToast('🔓 ¡Bienvenido al Estudio KORTEZA!');
+    }
+
+    async function adminSignOut() {
+      if (sbClient) {
+        await sbClient.auth.signOut();
+      }
+      updateAdminSessionUI(null);
+      switchScreen('inicio');
+      showToast('🔒 Sesión cerrada con éxito');
+    }
+
+    function switchAdminTab(tabName) {
+      const pTab = document.getElementById('admin-tab-product');
+      const sTab = document.getElementById('admin-tab-story');
+      const pBtn = document.getElementById('admin-tab-btn-product');
+      const sBtn = document.getElementById('admin-tab-btn-story');
+
+      if (tabName === 'product') {
+        if (pTab) pTab.classList.remove('hidden');
+        if (sTab) sTab.classList.add('hidden');
+        if (pBtn) pBtn.className = 'flex-1 py-3 px-4 rounded-xl bg-[#9E6B3E] text-white font-display font-extrabold text-sm shadow-xs transition-all';
+        if (sBtn) sBtn.className = 'flex-1 py-3 px-4 rounded-xl bg-transparent hover:bg-white/70 text-[#523A24] font-display font-bold text-sm transition-all';
+      } else {
+        if (pTab) pTab.classList.add('hidden');
+        if (sTab) sTab.classList.remove('hidden');
+        if (sBtn) sBtn.className = 'flex-1 py-3 px-4 rounded-xl bg-[#9E6B3E] text-white font-display font-extrabold text-sm shadow-xs transition-all';
+        if (pBtn) pBtn.className = 'flex-1 py-3 px-4 rounded-xl bg-transparent hover:bg-white/70 text-[#523A24] font-display font-bold text-sm transition-all';
+      }
+    }
+
+    function updateProductTemplate(restore = false) {
+      const category = document.getElementById('adm-prod-category').value;
+      const reference = category === 'medalleros'
+        ? medalleroTemplate
+        : null;
+      const defaults = {
+        'adm-prod-name': reference?.name ?? '',
+        'adm-prod-badge': reference?.badge ?? '',
+        'adm-prod-wood': reference?.wood ?? '',
+        'adm-prod-price': String(reference?.price ?? ''),
+        'adm-prod-specs': reference?.specs.map(line => line.replace(/<\/?strong>/g, '')).join('\n') ?? ''
+      };
+      for (const [id, value] of Object.entries(defaults)) {
+        const field = document.getElementById(id);
+        const draft = field.value;
+        const replaceDraft = restore || draft === field.defaultValue;
+        field.defaultValue = value;
+        field.value = replaceDraft ? value : draft;
+      }
+    }
+
+    function handleAdminFilesSelect(targetType, fileList) {
+      const arr = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
+      if (targetType === 'product') {
+        selectedProductFiles = selectedProductFiles.concat(arr);
+        renderFilePreviews('adm-prod-preview', selectedProductFiles, 'product');
+        document.getElementById('adm-prod-files').value = '';
+      } else {
+        selectedStoryFiles = selectedStoryFiles.concat(arr);
+        renderFilePreviews('adm-story-preview', selectedStoryFiles, 'story');
+        document.getElementById('adm-story-files').value = '';
+      }
+    }
+
+    function removeAdminSelectedFile(targetType, index) {
+      if (targetType === 'product') {
+        selectedProductFiles.splice(index, 1);
+        renderFilePreviews('adm-prod-preview', selectedProductFiles, 'product');
+      } else {
+        selectedStoryFiles.splice(index, 1);
+        renderFilePreviews('adm-story-preview', selectedStoryFiles, 'story');
+      }
+    }
+
+    function renderFilePreviews(containerId, filesArr, targetType) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      if (!filesArr.length) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = filesArr.map((file, idx) => {
+        const url = typeof file === 'string' ? escapeHTML(file) : URL.createObjectURL(file);
+        return `
+          <div class="relative rounded-xl overflow-hidden border border-[#DFCBB2] bg-white aspect-[4/3] group">
+            <img src="${url}" class="w-full h-full object-cover" />
+            ${idx === 0 ? '<span class="absolute top-1.5 left-1.5 bg-[#9E6B3E] text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">Portada</span>' : ''}
+            <button type="button" onclick="removeAdminSelectedFile('${targetType}', ${idx})" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/70 hover:bg-red-600 text-white text-xs font-bold flex items-center justify-center">
+              ✕
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function compressImageToBlob(file, maxDim = 1280, quality = 0.85) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          const img = new Image();
+          img.onload = function() {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round(h * maxDim / w);
+                w = maxDim;
+              } else {
+                w = Math.round(w * maxDim / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            canvas.toBlob(blob => {
+              if (blob) resolve(blob);
+              else reject(new Error('No se pudo comprimir la imagen'));
+            }, 'image/jpeg', quality);
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadImagesToSupabase(filesArr, folderName, uploadedPaths) {
+      const urls = [];
+      for (let i = 0; i < filesArr.length; i++) {
+        const blob = await compressImageToBlob(filesArr[i], 1280, 0.85);
+        const fileName = `${folderName}/${crypto.randomUUID()}.jpg`;
+        const { error: upErr } = await sbClient.storage
+          .from(KORTEZA_STORAGE_BUCKET)
+          .upload(fileName, blob, { contentType: 'image/jpeg', upsert: false });
+        if (upErr) throw upErr;
+        uploadedPaths.push(fileName);
+        const { data: pubData } = sbClient.storage.from(KORTEZA_STORAGE_BUCKET).getPublicUrl(fileName);
+        if (!pubData?.publicUrl) throw new Error('No se pudo obtener la URL de la imagen');
+        urls.push(pubData.publicUrl);
+      }
+      return urls;
+    }
+
+    async function removeUploadedImages(paths) {
+      if (!paths.length) return true;
+      try {
+        const { data, error } = await sbClient.storage.from(KORTEZA_STORAGE_BUCKET).remove(paths);
+        if (error) throw error;
+        if (data?.length === paths.length) return true;
+      } catch (error) {
+        console.warn('No se pudo limpiar la carga de imágenes:', error);
+      }
+      return false;
+    }
+
+    function setAdminProductMode(productId) {
+      editingProductId = productId;
+      const editing = productId !== null;
+      document.getElementById('adm-prod-heading').textContent = editing
+        ? 'Editar producto publicado' : 'Publicar Nuevo Producto en la Tienda';
+      document.getElementById('adm-prod-submit').textContent = editing
+        ? 'Guardar cambios' : '✨ Publicar Producto en la Tienda';
+      document.getElementById('adm-prod-cancel').classList.toggle('hidden', !editing);
+      document.getElementById('adm-prod-restore').classList.toggle('hidden', editing);
+    }
+
+    function editDynamicProduct(dbId) {
+      if (document.getElementById('adm-prod-submit').disabled) return;
+      const product = dynamicProducts.find(item => item.dbId === dbId);
+      if (!product) return;
+      const form = document.getElementById('adm-prod-form');
+      const parser = new DOMParser();
+      document.getElementById('adm-prod-category').value = product.category;
+      document.getElementById('adm-prod-name').value = product.name;
+      document.getElementById('adm-prod-badge').value = product.badge;
+      document.getElementById('adm-prod-wood').value = product.wood;
+      document.getElementById('adm-prod-price').value = product.price;
+      document.getElementById('adm-prod-specs').value = product.specs.map(line =>
+        parser.parseFromString(String(line), 'text/html').body.textContent
+      ).join('\n');
+      selectedProductFiles = product.images.filter(url => typeof url === 'string' && url);
+      if (product.image && !selectedProductFiles.includes(product.image)) {
+        selectedProductFiles.unshift(product.image);
+      }
+      renderFilePreviews('adm-prod-preview', selectedProductFiles, 'product');
+      setAdminProductMode(product.dbId);
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('adm-prod-name').focus({ preventScroll: true });
+    }
+
+    function resetAdminProductForm() {
+      setAdminProductMode(null);
+      updateProductTemplate(true);
+      selectedProductFiles = [];
+      renderFilePreviews('adm-prod-preview', selectedProductFiles, 'product');
+    }
+
+    async function publishAdminProduct(e) {
+      e.preventDefault();
+      if (!sbClient) return;
+      const priceInput = document.getElementById('adm-prod-price');
+      if (!priceInput.reportValidity()) return;
+      const price = priceInput.valueAsNumber;
+      if (!Number.isSafeInteger(price)) {
+        showToast('Ingresa un precio entero en pesos colombianos');
+        return;
+      }
+      if (!selectedProductFiles.length) {
+        showToast('📸 Debes seleccionar al menos 1 foto del producto');
+        return;
+      }
+
+      const btn = document.getElementById('adm-prod-submit');
+      if (btn.disabled) return;
+      const editingId = editingProductId;
+      btn.disabled = true;
+      e.currentTarget.inert = true;
+      const form = e.currentTarget;
+      btn.textContent = editingId === null ? 'Subiendo fotos y publicando...' : 'Guardando cambios...';
+
+      const uploadedPaths = [];
+      let canCleanUploads = true;
+      try {
+        const existingUrls = selectedProductFiles.filter(file => typeof file === 'string');
+        const newFiles = selectedProductFiles.filter(file => typeof file !== 'string');
+        const newUrls = await uploadImagesToSupabase(newFiles, 'products', uploadedPaths);
+        const imageUrls = existingUrls.concat(newUrls);
+        const rawSpecs = document.getElementById('adm-prod-specs').value
+          .split('\n')
+          .map(line => line.trim())
+          .filter(Boolean)
+          .map(line => {
+            const safe = escapeHTML(line);
+            const colonIdx = safe.indexOf(':');
+            if (colonIdx > 0 && colonIdx < 28) {
+              return `<strong>${safe.slice(0, colonIdx + 1)}</strong>${safe.slice(colonIdx + 1)}`;
+            }
+            return safe;
+          });
+
+        const payload = {
+          category: document.getElementById('adm-prod-category').value,
+          name: document.getElementById('adm-prod-name').value.trim(),
+          badge: document.getElementById('adm-prod-badge').value.trim(),
+          wood: document.getElementById('adm-prod-wood').value.trim(),
+          price,
+          image: imageUrls[0],
+          images: imageUrls,
+          specs: rawSpecs
+        };
+
+        canCleanUploads = false;
+        const table = sbClient.from('korteza_products');
+        const { data, error, status } = editingId === null
+          ? await table.insert([payload])
+          : await table.update(payload).eq('id', editingId).select('id');
+        if (error) {
+          canCleanUploads = status >= 400 && status < 500 && status !== 408;
+          throw error;
+        }
+
+        if (editingId !== null && !data?.length) {
+          canCleanUploads = true;
+          throw new Error('No se actualizó el producto. Revisa los permisos o si todavía existe.');
+        }
+        resetAdminProductForm();
+        await loadDynamicKortezaData();
+        showToast(editingId === null ? '🎉 ¡Producto publicado en vivo en KORTEZA!' : '✓ Cambios guardados');
+      } catch (err) {
+        console.error(err);
+        const cleanupFailed = canCleanUploads && !(await removeUploadedImages(uploadedPaths));
+        const message = err.message || 'Verifica permisos en Supabase';
+        showToast((editingId === null ? '❌ Error al publicar: ' : '❌ Error al guardar: ') + message + (cleanupFailed ? ' · Quedaron fotos por revisar' : ''));
+      } finally {
+        form.inert = false;
+        btn.disabled = false;
+        setAdminProductMode(editingProductId);
+      }
+    }
+
+    async function publishAdminStory(e) {
+      e.preventDefault();
+      if (!sbClient) return;
+      if (!selectedStoryFiles.length) {
+        showToast('📸 Debes seleccionar al menos 1 foto');
+        return;
+      }
+
+      const btn = document.getElementById('adm-story-submit');
+      btn.disabled = true;
+      btn.textContent = 'Subiendo fotos a tu historia...';
+
+      const uploadedPaths = [];
+      let canCleanUploads = true;
+      try {
+        const imageUrls = await uploadImagesToSupabase(selectedStoryFiles, 'stories', uploadedPaths);
+        const payload = {
+          title: document.getElementById('adm-story-title').value.trim(),
+          meta: document.getElementById('adm-story-meta').value.trim(),
+          location: document.getElementById('adm-story-location').value.trim() || '🏔️ Colombia',
+          badge: document.getElementById('adm-story-badge').value.trim(),
+          description: document.getElementById('adm-story-desc').value.trim(),
+          images: imageUrls
+        };
+
+        canCleanUploads = false;
+        const { error, status } = await sbClient.from('korteza_stories').insert([payload]);
+        if (error) {
+          canCleanUploads = status >= 400 && status < 500 && status !== 408;
+          throw error;
+        }
+
+        document.getElementById('adm-story-title').value = '';
+        document.getElementById('adm-story-meta').value = '';
+        document.getElementById('adm-story-location').value = '';
+        document.getElementById('adm-story-badge').value = '';
+        document.getElementById('adm-story-desc').value = '';
+        selectedStoryFiles = [];
+        renderFilePreviews('adm-story-preview', [], 'story');
+
+        await loadDynamicKortezaData();
+        showToast('🏔️ ¡Historia agregada en "¿Quiénes Somos?"!');
+      } catch (err) {
+        console.error(err);
+        const cleanupFailed = canCleanUploads && !(await removeUploadedImages(uploadedPaths));
+        const message = err.message || 'Verifica permisos en Supabase';
+        showToast('❌ Error al publicar historia: ' + message + (cleanupFailed ? ' · Quedaron fotos por revisar' : ''));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🏔️ Publicar en "Nuestra Historia"';
+      }
+    }
+
+    async function deleteDynamicProduct(dbId) {
+      if (!sbClient || document.getElementById('adm-prod-submit').disabled ||
+          !confirm('¿Seguro que deseas eliminar este producto de la tienda?')) return;
+      const { data, error } = await sbClient.from('korteza_products').delete().eq('id', dbId).select('id');
+      if (error || !data?.length) {
+        showToast('❌ No se pudo eliminar el producto');
+        return;
+      }
+      if (editingProductId === dbId) resetAdminProductForm();
+      await loadDynamicKortezaData();
+      showToast('🗑️ Producto eliminado de la tienda');
+    }
+
+    async function deleteDynamicStory(dbId) {
+      if (!sbClient || !confirm('¿Seguro que deseas eliminar esta publicación de tu historia?')) return;
+      const { data, error } = await sbClient.from('korteza_stories').delete().eq('id', dbId).select('id');
+      if (error || !data?.length) {
+        showToast('❌ No se pudo eliminar la publicación');
+        return;
+      }
+      await loadDynamicKortezaData();
+      showToast('🗑️ Publicación eliminada de Nuestra Historia');
+    }
+
+    function changeDynamicStorySlide(storyId, delta, e) {
+      if (e) e.stopPropagation();
+      const st = dynamicStories.find(s => s.id === storyId);
+      if (!st || !st.images || st.images.length < 2) return;
+      const total = st.images.length;
+      const nextIdx = ((dynamicStoryCarouselState[storyId] || 0) + delta + total) % total;
+      dynamicStoryCarouselState[storyId] = nextIdx;
+
+      const imgEl = document.getElementById(`dyn-story-img-${storyId}`);
+      const cntEl = document.getElementById(`dyn-story-counter-${storyId}`);
+      if (imgEl) imgEl.src = st.images[nextIdx];
+      if (cntEl) cntEl.textContent = `${nextIdx + 1}/${total} 📸`;
+      for (let i = 0; i < total; i++) {
+        const dot = document.getElementById(`dyn-story-dot-${storyId}-${i}`);
+        if (dot) {
+          dot.className = i === nextIdx
+            ? 'cursor-pointer transition-all duration-200 w-3.5 h-1.5 bg-white rounded-full'
+            : 'cursor-pointer transition-all duration-200 w-1.5 h-1.5 bg-white/60 hover:bg-white rounded-full';
+        }
+      }
+    }
+
+    function openDynamicStoryLightbox(storyId, e) {
+      if (e) e.stopPropagation();
+      const st = dynamicStories.find(s => s.id === storyId);
+      if (!st || !st.images || !st.images.length) return;
+      if (st.images.length === 1) {
+        openCustomLightbox(st.images[0], st.title, st.meta, e);
+        return;
+      }
+      currentLightboxProduct = {
+        id: `story-${storyId}`,
+        name: st.title,
+        wood: st.meta,
+        price: 0,
+        images: st.images
+      };
+      currentLightboxPrefix = 'dynstory';
+      currentLightboxIdx = dynamicStoryCarouselState[storyId] || 0;
+      updateLightboxView();
+      const modal = document.getElementById('image-lightbox-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function handleDynamicStoryTap(storyId, event) {
+      const now = new Date().getTime();
+      const timeSince = now - lastTapTime;
+      if (timeSince < 320 && timeSince > 0) {
+        if (event) event.preventDefault();
+        openDynamicStoryLightbox(storyId, event);
+        lastTapTime = 0;
+      } else {
+        lastTapTime = now;
+      }
+    }
+
+    function renderDynamicStories() {
+      const grid = document.getElementById('grid-historia-carreras');
+      if (!grid) return;
+      grid.querySelectorAll('[data-dynamic-story="true"]').forEach(el => el.remove());
+
+      dynamicStories.forEach(st => {
+        const imgs = (st.images && st.images.length) ? st.images : [];
+        if (!imgs.length) return;
+        const hasCarousel = imgs.length > 1;
+        const article = document.createElement('article');
+        article.setAttribute('data-dynamic-story', 'true');
+        article.className = 'bg-[#FCFAF6] rounded-2xl overflow-hidden border border-[#DFCBB2] shadow-sm hover:shadow-xl transition-all flex flex-col group select-none';
+        article.innerHTML = `
+          <div class="relative aspect-square overflow-hidden bg-[#2A1B0E] cursor-zoom-in" ondblclick="openDynamicStoryLightbox(${escapeHTML(JSON.stringify(st.id))}, event)" onclick="handleDynamicStoryTap(${escapeHTML(JSON.stringify(st.id))}, event)">
+            <img id="dyn-story-img-${st.id}" src="${imgs[0]}" alt="${escapeHTML(st.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-300" />
+            <span class="absolute top-3 left-3 bg-white/95 text-[#523A24] text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-xs z-10">
+              ${escapeHTML(st.location || '⛰️ Colombia')}
+            </span>
+            ${st.badge ? `<span class="absolute top-3 right-3 bg-[#9E6B3E] text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-xs z-10">${escapeHTML(st.badge)}</span>` : ''}
+            ${hasCarousel ? `
+              <div id="dyn-story-counter-${st.id}" class="absolute bottom-2.5 left-3 bg-black/65 backdrop-blur-xs text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full z-10">
+                1/${imgs.length} 📸
+              </div>
+              <button onclick="changeDynamicStorySlide(${escapeHTML(JSON.stringify(st.id))}, -1, event)" aria-label="Foto anterior" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#523A24] border border-[#DFCBB2] shadow-md flex items-center justify-center font-bold text-sm transition-all hover:scale-110 active:scale-95 z-20">
+                ❮
+              </button>
+              <button onclick="changeDynamicStorySlide(${escapeHTML(JSON.stringify(st.id))}, 1, event)" aria-label="Siguiente foto" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#523A24] border border-[#DFCBB2] shadow-md flex items-center justify-center font-bold text-sm transition-all hover:scale-110 active:scale-95 z-20">
+                ❯
+              </button>
+              <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-xs z-20">
+                ${imgs.map((_, i) => `<span id="dyn-story-dot-${st.id}-${i}" class="transition-all duration-200 ${i === 0 ? 'w-3.5 h-1.5 bg-white rounded-full' : 'w-1.5 h-1.5 bg-white/60 rounded-full'}"></span>`).join('')}
+              </div>
+            ` : ''}
+            <button onclick="openDynamicStoryLightbox(${escapeHTML(JSON.stringify(st.id))}, event)" class="absolute bottom-2.5 right-2.5 bg-black/60 hover:bg-black/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-full z-20">
+              🔍 Ampliar
+            </button>
+          </div>
+          <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-extrabold text-[#9E6B3E] uppercase tracking-wider">${escapeHTML(st.meta)}</span>
+              <h3 class="font-display font-extrabold text-base text-[#523A24]">${escapeHTML(st.title)}</h3>
+              <p class="text-xs text-[#6B4F35] leading-relaxed mt-1">${escapeHTML(st.description).replace(/\n/g, '<br>')}</p>
+            </div>
+          </div>
+        `;
+        grid.prepend(article);
+      });
+    }
+
+    function renderAdminManageLists() {
+      const prodListEl = document.getElementById('adm-prod-list');
+      if (prodListEl) {
+        if (!dynamicProducts.length) {
+          prodListEl.innerHTML = '<p>No has agregado productos dinámicos todavía.</p>';
+        } else {
+          prodListEl.innerHTML = dynamicProducts.map(p => `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FCFAF6] border border-[#EAE0D0]">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="${p.image}" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-[#DFCBB2]" />
+                <div class="min-w-0">
+                  <p class="font-display font-bold text-sm text-[#523A24] truncate">${escapeHTML(p.name)}</p>
+                  <p class="text-[11px] text-[#9E6B3E] font-bold">${p.category.toUpperCase()} · ${formatPrice(p.price)}</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap justify-end gap-2 shrink-0">
+                <button type="button" onclick="editDynamicProduct(${escapeHTML(JSON.stringify(p.dbId))})" class="px-3 py-1.5 rounded-xl bg-[#F4ECE1] text-[#523A24] font-bold text-xs border border-[#DFCBB2]">Editar</button>
+                <button type="button" onclick="deleteDynamicProduct(${escapeHTML(JSON.stringify(p.dbId))})" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs border border-red-200 shrink-0">
+                  🗑️ Eliminar
+                </button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      const storyListEl = document.getElementById('adm-story-list');
+      if (storyListEl) {
+        if (!dynamicStories.length) {
+          storyListEl.innerHTML = '<p>No has agregado historias dinámicas todavía.</p>';
+        } else {
+          storyListEl.innerHTML = dynamicStories.map(st => `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FCFAF6] border border-[#EAE0D0]">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="${(st.images && st.images[0]) || ''}" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-[#DFCBB2]" />
+                <div class="min-w-0">
+                  <p class="font-display font-bold text-sm text-[#523A24] truncate">${escapeHTML(st.title)}</p>
+                  <p class="text-[11px] text-[#9E6B3E] font-bold">${escapeHTML(st.meta)}</p>
+                </div>
+              </div>
+              <button onclick="deleteDynamicStory(${escapeHTML(JSON.stringify(st.id))})" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs border border-red-200 shrink-0">
+                🗑️ Eliminar
+              </button>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    async function loadDynamicKortezaData() {
+      if (!sbClient) return;
+      try {
+        const [{ data: prodRows, error: productError }, { data: storyRows, error: storyError }] = await Promise.all([
+          sbClient.from('korteza_products').select('*').order('created_at', { ascending: false }),
+          sbClient.from('korteza_stories').select('*').order('created_at', { ascending: true })
+        ]);
+
+        if (productError) console.warn('No se pudieron cargar los productos:', productError);
+        if (storyError) console.warn('No se pudieron cargar las historias:', storyError);
+
+        if (Array.isArray(prodRows)) {
+          dynamicProducts = prodRows.filter(r => r.price != null && r.price !== '' &&
+            Number.isFinite(Number(r.price)) && Number(r.price) >= 0).map(r => ({
+            id: r.id >= -100017 && r.id <= -100001 ? -100000 - r.id
+              : typeof r.id === 'number' && Number.isSafeInteger(r.id)
+              ? 1000 + r.id
+              : `dynamic-${r.id}`,
+            dbId: r.id,
+            category: r.category || 'medalleros',
+            badge: r.badge || 'Artesanal',
+            name: r.name,
+            wood: r.wood || 'Madera Natural',
+            price: Number(r.price),
+            image: r.image || (r.images && r.images[0]) || '',
+            images: (Array.isArray(r.images) && r.images.length) ? r.images : [r.image],
+            specs: Array.isArray(r.specs) ? r.specs : []
+          }));
+          products.length = 0;
+          products.push(...dynamicProducts);
+          renderAllScreens();
+          handleDeepLinkProduct();
+        }
+
+        if (Array.isArray(storyRows)) {
+          dynamicStories = storyRows.map(st => ({ ...st, id: String(st.id) }));
+          renderDynamicStories();
+        }
+
+        renderAdminManageLists();
+      } catch (err) {
+        console.warn('Error cargando contenido dinámico:', err);
+      }
+    }
+
+    // ==========================================
+    // INICIALIZACIÓN INMEDIATA DEL SITIO
+    // ==========================================
+    
+    // ==========================================
+    // LOGICA DE INTRO ANIMADA (ESTILO DARWINLAB VIAJERO)
+    // ==========================================
+    let kortezaBooted = false;
+    function bootKortezaApp() {
+      if (kortezaBooted) return;
+      kortezaBooted = true;
+      renderAllScreens();
+      updateCartUI();
+      handleDeepLinkProduct();
+      updateProductTemplate();
+      checkAdminRouteAndAuth();
+      loadDynamicKortezaData();
+    }
+
+    document.addEventListener('DOMContentLoaded', bootKortezaApp);
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      bootKortezaApp();
+    }
+
+</script>
+</body>
+</html>
+
+

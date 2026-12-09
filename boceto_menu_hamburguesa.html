@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boceto Menú Hamburguesa con Guía y Ayuda | KORTEZA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #F8F5F0;
+      color: #523A24;
+    }
+    .font-display {
+      font-family: 'Outfit', system-ui, sans-serif;
+    }
+    #menu-drawer {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #menu-backdrop {
+      transition: opacity 0.35s ease;
+    }
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background-color: #9E6B3E;
+      color: white;
+      font-weight: 800;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden">
+
+  <!-- ==========================================
+       BARRA SUPERIOR DEMOSTRATIVA
+       ========================================== -->
+  <header class="fixed top-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#EAE0D0] px-4 py-3 shadow-xs">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      
+      <!-- BOTÓN HAMBURGUESA (ESQUINA SUPERIOR IZQUIERDA) -->
+      <button onclick="toggleMenu()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-[#FCFAF6] hover:bg-[#F4ECE1] text-[#523A24] border-2 border-[#C89D70] shadow-sm transition-all transform active:scale-95 focus:outline-none">
+        <!-- Ícono 3 Rayitas -->
+        <div class="flex flex-col gap-1 w-5">
+          <span class="h-0.5 w-full bg-[#523A24] rounded-full"></span>
+          <span class="h-0.5 w-4/5 bg-[#9E6B3E] rounded-full"></span>
+          <span class="h-0.5 w-full bg-[#523A24] rounded-full"></span>
+        </div>
+        <span class="text-xs font-extrabold tracking-wider uppercase text-[#523A24]">Menú</span>
+      </button>
+
+      <!-- LOGO CENTRADO O INDICADOR -->
+      <div class="text-center">
+        <span class="font-display font-extrabold text-xl text-[#523A24] tracking-wider">KORTEZA</span>
+        <span class="block text-[10px] font-bold text-[#9E6B3E] uppercase tracking-widest -mt-1">Donde cada logro brilla</span>
+      </div>
+
+      <!-- BOTÓN DEL CARRITO (ESQUINA SUPERIOR DERECHA) -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white border border-[#DFCBB2] text-xs font-bold text-[#523A24]">
+        <span>🛒 Carrito</span>
+        <span class="w-5 h-5 rounded-full bg-[#9E6B3E] text-white text-[11px] flex items-center justify-center font-bold">0</span>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- CONTENIDO DE FONDO DEMOSTRATIVO -->
+  <div class="pt-28 pb-16 px-4 max-w-4xl mx-auto text-center space-y-4">
+    <div class="inline-block px-3 py-1 bg-[#EAE0D0] text-[#523A24] rounded-full text-xs font-bold tracking-wide">
+      ✨ Boceto Actualizado con Sección de Ayuda
+    </div>
+    <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[#523A24]">
+      Menú Hamburguesa + Guía de Orientación
+    </h1>
+    <p class="text-sm sm:text-base text-[#7C6047] max-w-xl mx-auto">
+      Toca el botón <strong>"Menú"</strong> de la esquina superior izquierda. Verás la nueva opción destacada <strong>"💡 ¿Necesitas Orientación?"</strong> que explica todo de forma rápida y clara al cliente.
+    </p>
+    <div class="pt-2">
+      <button onclick="toggleMenu()" class="px-7 py-3.5 rounded-2xl bg-[#9E6B3E] hover:bg-[#875830] text-white font-extrabold text-sm shadow-md transition-all transform hover:-translate-y-0.5">
+        Probar Menú Lateral Ahora
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       TELÓN DE FONDO (BACKDROP)
+       ========================================== -->
+  <div id="menu-backdrop" onclick="toggleMenu()" class="fixed inset-0 z-40 bg-black/45 backdrop-blur-xs opacity-0 pointer-events-none"></div>
+
+  <!-- ==========================================
+       PANEL LATERAL (DRAWER DESDE LA IZQUIERDA)
+       ========================================== -->
+  <aside id="menu-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-full max-w-sm bg-[#FCFAF6] border-r-2 border-[#C89D70] shadow-2xl flex flex-col transform -translate-x-full">
+    
+    <!-- CABECERA DEL PANEL -->
+    <div class="p-5 border-b border-[#EAE0D0] bg-white flex items-center justify-between">
+      <div>
+        <h2 class="font-display font-extrabold text-2xl text-[#523A24]">KORTEZA</h2>
+        <p class="text-xs font-semibold text-[#9E6B3E] tracking-wider uppercase">Taller Artesanal de Madera</p>
+      </div>
+      <button onclick="toggleMenu()" class="w-9 h-9 rounded-xl bg-[#F4ECE1] hover:bg-[#EAE0D0] text-[#523A24] flex items-center justify-center font-bold text-lg transition-colors">
+        ✕
+      </button>
+    </div>
+
+    <!-- CUERPO NAVEGABLE CON SCROLL -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-6">
+
+      <!-- ==========================================
+           NUEVA SECCIÓN ESTRELLA: AYUDA Y GUÍA
+           ========================================== -->
+      <div class="p-4 rounded-2xl bg-gradient-to-br from-[#FFF9F2] to-[#F4ECE1] border-2 border-[#C89D70] shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">💡</span>
+            <span class="font-display font-extrabold text-sm text-[#523A24]">¿Necesitas Orientación?</span>
+          </div>
+          <span class="text-[10px] font-extrabold bg-[#9E6B3E] text-white px-2 py-0.5 rounded-full uppercase">Guía</span>
+        </div>
+        <p class="text-xs text-[#6B4F35] leading-relaxed">
+          Aprende cómo hacer un pedido, por qué tenemos 3 categorías y cómo contactar a la marca.
+        </p>
+        <button onclick="openModal('help')" class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-[#FAF6F0] text-[#523A24] font-extrabold text-xs border border-[#C89D70] shadow-xs flex items-center justify-center gap-2 transition-all">
+          <span>📖 Abrir Guía Rápida al Cliente</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <!-- GRUPO 1: TIENDA & COLECCIONES -->
+      <div>
+        <span class="text-[11px] font-extrabold text-[#9E6B3E] uppercase tracking-widest block mb-2">Colecciones en Madera</span>
+        <div class="space-y-1.5">
+          <a href="#" onclick="showSectionInfo('Medalleros')" class="flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#F4ECE1] border border-[#EAE0D0] transition-colors group">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">🏅</span>
+              <div>
+                <span class="font-bold text-sm text-[#523A24] block">Medalleros Artesanales</span>
+                <span class="text-xs text-[#7C6047]">5 modelos (Aluminio, Natural y Pintados)</span>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-[#9E6B3E] group-hover:translate-x-1 transition-transform">→</span>
+          </a>
+
+          <a href="#" onclick="showSectionInfo('Tablas de Picar')" class="flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#F4ECE1] border border-[#EAE0D0] transition-colors group">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">🪵</span>
+              <div>
+                <span class="font-bold text-sm text-[#523A24] block">Tablas de Picar</span>
+                <span class="text-xs text-[#7C6047]">Líneas "Corteza Maestra" y "Raíz"</span>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-[#9E6B3E] group-hover:translate-x-1 transition-transform">→</span>
+          </a>
+
+          <a href="#" onclick="showSectionInfo('Sillas y Mesas')" class="flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#F4ECE1] border border-[#EAE0D0] transition-colors group">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">🪑</span>
+              <div>
+                <span class="font-bold text-sm text-[#523A24] block">Sillas y Mesas de Autor</span>
+                <span class="text-xs text-[#7C6047]">Línea Esculpida "Origen"</span>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-[#9E6B3E] group-hover:translate-x-1 transition-transform">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- GRUPO 2: CONÓCENOS & DETALLES -->
+      <div>
+        <span class="text-[11px] font-extrabold text-[#9E6B3E] uppercase tracking-widest block mb-2">Conoce la Marca</span>
+        <div class="space-y-1.5">
+          
+          <!-- QUIÉNES SOMOS -->
+          <button onclick="openModal('about')" class="w-full flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#F4ECE1] border border-[#EAE0D0] transition-colors text-left">
+            <div class="flex items-center gap-3">
+              <span class="text-lg">✨</span>
+              <span class="font-bold text-sm text-[#523A24]">¿Quiénes Somos?</span>
+            </div>
+            <span class="text-xs text-[#9E6B3E] font-semibold">Historia</span>
+          </button>
+
+          <!-- PERSONALIZACIÓN -->
+          <button onclick="openModal('custom')" class="w-full flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#F4ECE1] border border-[#EAE0D0] transition-colors text-left">
+            <div class="flex items-center gap-3">
+              <span class="text-lg">📐</span>
+              <span class="font-bold text-sm text-[#523A24]">Grabados & Medidas</span>
+            </div>
+            <span class="text-xs text-[#9E6B3E] font-semibold">Técnica</span>
+          </button>
+
+          <!-- ENVÍOS Y PAGOS -->
+          <button onclick="openModal('shipping')" class="w-full flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#F4ECE1] border border-[#EAE0D0] transition-colors text-left">
+            <div class="flex items-center gap-3">
+              <span class="text-lg">📦</span>
+              <span class="font-bold text-sm text-[#523A24]">Envíos a Colombia y Pagos</span>
+            </div>
+            <span class="text-xs text-[#9E6B3E] font-semibold">Nacional</span>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- GRUPO 3: ATENCIÓN DIRECTA POR WHATSAPP -->
+      <div class="p-4 rounded-2xl bg-[#F4ECE1] border border-[#C89D70] space-y-3">
+        <span class="text-xs font-extrabold text-[#523A24] uppercase tracking-wider block">¿Tienes una idea o pregunta?</span>
+        <p class="text-xs text-[#6B4F35] leading-relaxed">
+          Atención personalizada sin intermediarios a través de nuestros canales oficiales.
+        </p>
+        <a href="https://wa.me/573104947070" target="_blank" class="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs shadow-xs transition-colors">
+          <span>💬 Escribir al WhatsApp (310 494 7070)</span>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- PIE DEL PANEL LATERAL -->
+    <div class="p-4 border-t border-[#EAE0D0] bg-white flex items-center justify-between text-xs text-[#7C6047]">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="font-bold text-[#523A24]">Taller Activo</span>
+      </div>
+      <a href="https://instagram.com/korteza_pro" target="_blank" class="font-bold text-[#9E6B3E] hover:underline">
+        @korteza_pro
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- ==========================================
+       MODAL DE INFORMACIÓN Y AYUDA COMPLETA
+       ========================================== -->
+  <div id="info-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs hidden">
+    <div class="bg-white rounded-3xl border-2 border-[#C89D70] max-w-lg w-full max-h-[90vh] flex flex-col p-6 shadow-2xl relative">
+      
+      <!-- Botón de Cerrar Modal -->
+      <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#F4ECE1] text-[#523A24] font-bold flex items-center justify-center hover:bg-[#EAE0D0] transition-colors">
+        ✕
+      </button>
+
+      <!-- Contenido scrolleable -->
+      <div id="modal-content" class="overflow-y-auto pr-1 space-y-4 flex-1">
+        <!-- Rellenado dinámico con JS -->
+      </div>
+
+      <!-- Pie del Modal -->
+      <div class="pt-4 border-t border-[#EAE0D0] mt-2">
+        <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-[#9E6B3E] hover:bg-[#875830] text-white font-extrabold text-xs transition-colors">
+          Entendido / Cerrar Ventana
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    let isMenuOpen = false;
+
+    function toggleMenu() {
+      isMenuOpen = !isMenuOpen;
+      const drawer = document.getElementById('menu-drawer');
+      const backdrop = document.getElementById('menu-backdrop');
+
+      if (isMenuOpen) {
+        drawer.classList.remove('-translate-x-full');
+        backdrop.classList.remove('opacity-0', 'pointer-events-none');
+        backdrop.classList.add('opacity-100');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('opacity-0', 'pointer-events-none');
+        backdrop.classList.remove('opacity-100');
+      }
+    }
+
+    const modalData = {
+      // SECCIÓN DE AYUDA Y GUÍA AL CLIENTE
+      help: {
+        title: "💡 Guía de Orientación al Cliente",
+        body: `
+          <div class="space-y-4">
+            
+            <!-- 1. CÓMO ORIENTARSE EN LA TIENDA Y LAS 3 SECCIONES -->
+            <div class="p-3.5 bg-[#FAF6F0] rounded-2xl border border-[#DFCBB2] space-y-2">
+              <h4 class="font-display font-extrabold text-sm text-[#523A24] flex items-center gap-2">
+                <span>🧭</span> 1. ¿Cómo orientarte y por qué hay 3 secciones?
+              </h4>
+              <p class="text-xs text-[#6B4F35] leading-relaxed">
+                En <strong>KORTEZA</strong> concebimos la madera para momentos diferentes:
+              </p>
+              <ul class="text-xs text-[#523A24] space-y-1.5 pl-2">
+                <li>• 🏅 <strong>Medalleros:</strong> Nuestra línea deportiva insignia para colgar más de 80 medallas de running, ciclismo o trail.</li>
+                <li>• 🪵 <strong>Tablas de Picar:</strong> Ebanistería culinaria curada con vetas vivas para asados y presentación gourmet.</li>
+                <li>• 🪑 <strong>Sillas y Mesas:</strong> Mobiliario escultórico y exclusivo para espacios de autor.</li>
+              </ul>
+              <p class="text-[11px] text-[#9E6B3E] font-semibold italic">
+                * Puedes pasar libremente de una categoría a otra desde los botones superiores sin que se borre lo que lleves en tu carrito.
+              </p>
+            </div>
+
+            <!-- 2. CÓMO HACER UN PEDIDO PASO A PASO -->
+            <div class="p-3.5 bg-[#FAF6F0] rounded-2xl border border-[#DFCBB2] space-y-2">
+              <h4 class="font-display font-extrabold text-sm text-[#523A24] flex items-center gap-2">
+                <span>🛒</span> 2. ¿Cómo hacer tu pedido en 3 simples pasos?
+              </h4>
+              <div class="space-y-2 text-xs text-[#523A24]">
+                <div class="flex items-start gap-2.5">
+                  <div class="step-badge">1</div>
+                  <p><strong>Elige tu pieza:</strong> Entra al catálogo, revisa las medidas y fotos reales, y presiona <em>"Añadir al Carrito"</em>.</p>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <div class="step-badge">2</div>
+                  <p><strong>Personaliza (opcional):</strong> Abre el carrito en la esquina superior derecha y escribe en la nota si deseas grabado de nombre o fecha.</p>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <div class="step-badge">3</div>
+                  <p><strong>Completa por WhatsApp:</strong> Presiona el botón verde de compra. Se abrirá WhatsApp con el pedido y total redactados listos para enviar.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. CÓMO HABLAR DIRECTAMENTE CON LA MARCA -->
+            <div class="p-3.5 bg-[#FAF6F0] rounded-2xl border border-[#DFCBB2] space-y-2">
+              <h4 class="font-display font-extrabold text-sm text-[#523A24] flex items-center gap-2">
+                <span>💬</span> 3. ¿Cómo hablar directamente con nosotros?
+              </h4>
+              <p class="text-xs text-[#6B4F35] leading-relaxed">
+                Atención directa a través de nuestros canales oficiales:
+              </p>
+              <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                <a href="https://wa.me/573104947070" target="_blank" class="flex-1 py-2 px-3 bg-[#25D366] text-white rounded-xl text-xs font-bold text-center">
+                  WhatsApp: 310 494 7070
+                </a>
+                <a href="https://instagram.com/korteza_pro" target="_blank" class="flex-1 py-2 px-3 bg-[#523A24] text-white rounded-xl text-xs font-bold text-center">
+                  Instagram: @korteza_pro
+                </a>
+              </div>
+            </div>
+
+          </div>
+        `
+      },
+
+      // QUIÉNES SOMOS
+      about: {
+        title: "✨ ¿Quiénes Somos?",
+        body: `
+          <div class="space-y-3 text-xs sm:text-sm text-[#6B4F35] leading-relaxed">
+            <p>
+              En <strong>KORTEZA</strong> concebimos la madera como un material vivo con historia propia. Nacimos de la ebanistería tradicional combinada con el amor por el deporte y el esfuerzo físico.
+            </p>
+            <div class="p-3 bg-[#FAF6F0] rounded-xl border border-[#DFCBB2] space-y-1.5 text-xs text-[#523A24]">
+              <p>🪵 <strong>Maderas seleccionadas:</strong> Urapán, Nogal y Pino de fuentes responsables.</p>
+              <p>👐 <strong>100% Hecho a Mano:</strong> Corte, lijado y acabado al aceite y cera natural.</p>
+              <p>🏅 <strong>Lema:</strong> <em>"Donde cada logro brilla"</em>.</p>
+            </div>
+          </div>
+        `
+      },
+
+      // PERSONALIZACIÓN
+      custom: {
+        title: "📐 Grabados Láser & Medidas",
+        body: `
+          <div class="space-y-3 text-xs sm:text-sm text-[#6B4F35] leading-relaxed">
+            <p>
+              Hacemos que cada pieza sea única para el atleta o el hogar:
+            </p>
+            <div class="p-3 bg-[#FAF6F0] rounded-xl border border-[#DFCBB2] space-y-1.5 text-xs text-[#523A24]">
+              <p>⚡ <strong>Personalización:</strong> Grabamos tu nombre, marcas personales, maratones o frases inspiradoras.</p>
+              <p>🔩 <strong>Soportes:</strong> Disponibles en barra corrida de aluminio anodizado o tornillos de fijación independiente.</p>
+              <p>🏅 <strong>Capacidad:</strong> Estructura maciza preparada para más de 80 medallas.</p>
+            </div>
+          </div>
+        `
+      },
+
+      // ENVÍOS
+      shipping: {
+        title: "📦 Envíos y Medios de Pago",
+        body: `
+          <div class="space-y-3 text-xs sm:text-sm text-[#6B4F35] leading-relaxed">
+            <p>
+              Enviamos protegido cada producto para asegurar que la madera llegue impecable:
+            </p>
+            <div class="p-3 bg-[#FAF6F0] rounded-xl border border-[#DFCBB2] space-y-1.5 text-xs text-[#523A24]">
+              <p>🇨🇴 <strong>Cobertura Nacional:</strong> Despachos a toda Colombia con transportadoras aliadas (Interrapidísimo, Servientrega).</p>
+              <p>💳 <strong>Pagos Fáciles:</strong> Nequi, Daviplata, transferencia Bancolombia o PSE.</p>
+              <p>⏱️ <strong>Tiempo de Elaboración:</strong> 3 a 5 días hábiles según personalización.</p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function openModal(key) {
+      const data = modalData[key];
+      if (!data) return;
+      document.getElementById('modal-content').innerHTML = `
+        <h3 class="font-display font-extrabold text-xl text-[#523A24]">${data.title}</h3>
+        <div class="pt-2">${data.body}</div>
+      `;
+      document.getElementById('info-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('info-modal').classList.add('hidden');
+    }
+
+    function showSectionInfo(sec) {
+      alert("En la página real, este botón te llevará directamente a la pantalla de " + sec);
+      toggleMenu();
+    }
+  </script>
+</body>
+</html>
